@@ -1,0 +1,45 @@
+config Car
+	bool
+	default y
+
+config Radio
+	bool "Radio"
+	depends on Car
+
+
+config Bluetooth
+	bool "Bluetooth"
+	depends on Radio
+
+
+config USB
+	bool "USB" if !Radio || Bluetooth
+	default y
+	depends on Radio
+
+
+config Engine
+	bool
+	default y
+	depends on Car
+
+
+choice
+	prompt "ALT_0_Engine"
+	depends on Engine
+
+	config Petrol
+		bool "Petrol"
+
+	config Electric
+		bool "Electric"
+
+endchoice
+
+
+config Towbar
+	bool "Towbar"
+	depends on Car
+	depends on Petrol
+
+

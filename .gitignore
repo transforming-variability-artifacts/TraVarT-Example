@@ -34,8 +34,8 @@
 hs_err_pid*
 /.metadata/
 
-# custom folders
-**/travart-run/
+# Results of transform.sh
+/results/
 
 ### Others
 .project

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<struct>
+		<and abstract="true" mandatory="true" name="Kconfig-Root">
+			<and name="Radio">
+				<feature name="USB"/>
+				<feature name="Bluetooth"/>
+			</and>
+			<alt abstract="true" mandatory="true" name="Engine">
+				<and name="Petrol">
+					<feature name="Towbar"/>
+				</and>
+				<feature name="Electric"/>
+			</alt>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<not>
+					<var>Bluetooth</var>
+				</not>
+				<eq>
+					<var>USB</var>
+					<var>Radio</var>
+				</eq>
+			</imp>
+		</rule>
+	</constraints>
+</featureModel>

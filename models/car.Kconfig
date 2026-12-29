@@ -1,0 +1,31 @@
+choice
+	prompt "Engine"
+
+	config Petrol
+		bool "Petrol"
+
+	config Electric
+		bool "Electric"
+
+endchoice
+
+config Radio
+	bool "Radio"
+	help
+	  A radio needs at least one connection.
+
+# USB is switched on if Bluetooth is not selected
+config USB
+	bool "USB" if Bluetooth
+	default y
+	depends on Radio
+
+config Bluetooth
+	bool "Bluetooth"
+	depends on Radio
+
+config Towbar
+	bool "Towbar"
+	depends on Petrol
+	help
+	  Only the car with a petrol engine can pull a trailer.

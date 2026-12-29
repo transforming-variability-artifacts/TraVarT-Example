@@ -1,0 +1,52 @@
+# travart: root
+config Car
+	bool
+	default y
+
+# travart: feature Radio {description 'A radio needs at least one connection.'}
+config Radio
+	bool "Radio"
+	depends on Car
+
+
+# travart: or Radio
+config Bluetooth
+	bool "Bluetooth"
+	depends on Radio
+
+
+# travart: or Radio
+# travart: feature USB
+config USB
+	bool "USB" if !Radio || Bluetooth
+	default y
+	depends on Radio
+
+
+# travart: feature Engine {abstract true}
+config Engine
+	bool
+	default y
+	depends on Car
+
+
+# travart: alternative Engine
+choice
+	prompt "ALT_0_Engine"
+	depends on Engine
+
+	config Petrol
+		bool "Petrol"
+
+	config Electric
+		bool "Electric"
+
+endchoice
+
+
+config Towbar
+	bool "Towbar"
+	depends on Car
+	depends on Petrol
+
+

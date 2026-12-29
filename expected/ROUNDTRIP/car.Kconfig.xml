@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<struct>
+		<and abstract="true" mandatory="true" name="Kconfig-Root">
+			<property data-type="travart" key="feature" value="&quot;Kconfig-Root&quot; {factoryId 'de.kit.kastel.travart.kconfig.factory.impl.KconfigModelFactory', name 'Kconfig', abstract true, sourceFile 'models/car.Kconfig'}"/>
+			<and name="Radio">
+				<property data-type="travart" key="feature" value="Radio {prompt 'Radio'}"/>
+				<feature name="USB">
+					<property data-type="travart" key="feature" value="USB {default 'y', visible 'Bluetooth', prompt 'USB'}"/>
+				</feature>
+				<feature name="Bluetooth">
+					<property data-type="travart" key="feature" value="Bluetooth {prompt 'Bluetooth'}"/>
+				</feature>
+			</and>
+			<alt abstract="true" mandatory="true" name="Engine">
+				<property data-type="travart" key="feature" value="Engine {abstract true, prompt 'Engine'}"/>
+				<and name="Petrol">
+					<property data-type="travart" key="feature" value="Petrol {prompt 'Petrol'}"/>
+					<feature name="Towbar">
+						<property data-type="travart" key="feature" value="Towbar {prompt 'Towbar'}"/>
+					</feature>
+				</and>
+				<feature name="Electric">
+					<property data-type="travart" key="feature" value="Electric {prompt 'Electric'}"/>
+				</feature>
+			</alt>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<not>
+					<var>Bluetooth</var>
+				</not>
+				<eq>
+					<var>USB</var>
+					<var>Radio</var>
+				</eq>
+			</imp>
+		</rule>
+	</constraints>
+</featureModel>

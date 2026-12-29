@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.2.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.2.0 http://maven.apache.org/xsd/assembly-2.2.0.xsd">
+	<!-- The folder target/travart: core with its libraries in lib, the plugins in plugins -->
+	<id>command-line</id>
+	<formats>
+		<format>dir</format>
+	</formats>
+	<includeBaseDirectory>false</includeBaseDirectory>
+	<dependencySets>
+		<dependencySet>
+			<outputDirectory>lib</outputDirectory>
+			<useProjectArtifact>false</useProjectArtifact>
+		</dependencySet>
+	</dependencySets>
+	<fileSets>
+		<fileSet>
+			<directory>${repositories}/TraVarT-Kconfig-Language/target</directory>
+			<outputDirectory>plugins</outputDirectory>
+			<includes>
+				<include>*-SNAPSHOT-plugin.jar</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>${repositories}/TraVarT-FeatureIDEPlugin/target</directory>
+			<outputDirectory>plugins</outputDirectory>
+			<includes>
+				<include>*-SNAPSHOT-plugin.jar</include>
+			</includes>
+		</fileSet>
+		<fileSet>
+			<directory>${repositories}/TraVarT-DOPLERPlugin/target</directory>
+			<outputDirectory>plugins</outputDirectory>
+			<includes>
+				<include>*-SNAPSHOT-all.jar</include>
+			</includes>
+		</fileSet>
+	</fileSets>
+</assembly>

@@ -1,0 +1,56 @@
+# travart: root
+config STANDARD_MODEL_NAME
+	bool
+	default y
+
+config Radio
+	bool "Radio"
+	depends on STANDARD_MODEL_NAME
+
+
+config Connection
+	bool
+	default y
+	depends on Radio
+
+
+# travart: or Connection
+config Bluetooth
+	bool "Bluetooth"
+	depends on Connection
+
+
+# travart: or Connection
+# travart: feature USB
+config USB
+	bool "USB" if !Radio || Bluetooth
+	default y
+	depends on Connection
+
+
+config Engine
+	bool
+	default y
+	depends on STANDARD_MODEL_NAME
+
+
+# travart: alternative Engine
+choice
+	prompt "ALT_0_Engine"
+	depends on Engine
+
+	config Electric
+		bool "Electric"
+
+	config Petrol
+		bool "Petrol"
+
+endchoice
+
+
+config Towbar
+	bool "Towbar"
+	depends on STANDARD_MODEL_NAME
+	depends on Petrol
+
+

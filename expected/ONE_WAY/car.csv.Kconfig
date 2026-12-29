@@ -1,0 +1,39 @@
+config STANDARD_MODEL_NAME
+	bool
+	default y
+
+choice
+	prompt "ALT_0_STANDARD_MODEL_NAME"
+	depends on STANDARD_MODEL_NAME
+
+	config Electric
+		bool "Electric"
+
+	config Petrol
+		bool "Petrol"
+
+endchoice
+
+
+config Radio
+	bool "Radio"
+	depends on STANDARD_MODEL_NAME
+
+
+config Bluetooth
+	bool "Bluetooth"
+	depends on Radio
+
+
+config USB
+	bool "USB" if !Radio || Bluetooth
+	default y
+	depends on Radio
+
+
+config Towbar
+	bool "Towbar"
+	depends on STANDARD_MODEL_NAME
+	depends on Petrol
+
+

@@ -1,0 +1,18 @@
+features
+        STANDARD_MODEL_NAME
+                mandatory
+                        Engine
+                                alternative
+                                        Electric
+                                        Petrol
+                optional
+                        Radio
+                                mandatory
+                                        Connection
+                                                or
+                                                        Bluetooth
+                                                        USB
+                        Towbar
+
+constraints
+        Towbar => Petrol

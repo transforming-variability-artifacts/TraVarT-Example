@@ -1,0 +1,22 @@
+
+Kconfig-Root#;Which Kconfig-Root?;Enumeration;Kconfig-Root;1:1;"""if (true) {Kconfig-Root#factoryId#Attribute = 'de.kit.kastel.travart.kconfig.factory.impl.KconfigModelFactory';Kconfig-Root#name#Attribute = 'Kconfig';Kconfig-Root#abstract#Attribute = true;Kconfig-Root#sourceFile#Attribute = 'models/car.Kconfig';}""";true
+Radio;Radio?;Boolean;true | false;;"""if (Radio) {Radio#prompt#Attribute = 'Radio';}if (!(Bluetooth || (Radio && USB))) {USB = false;Radio = false;}""";Kconfig-Root#.Kconfig-Root
+USB;USB?;Boolean;true | false;;"""if (USB) {USB#default#Attribute = 'y';USB#visible#Attribute = 'Bluetooth';USB#prompt#Attribute = 'USB';}if (!(Bluetooth || (Radio && USB))) {USB = false;Radio = false;}""";Radio
+Bluetooth;Bluetooth?;Boolean;true | false;;"""if (Bluetooth) {Bluetooth#prompt#Attribute = 'Bluetooth';}if (!(Bluetooth || (Radio && USB))) {USB = false;Radio = false;}""";Radio
+Engine#;Which Engine?;Enumeration;Engine;1:1;"""if (true) {Engine#abstract#Attribute = true;Engine#prompt#Attribute = 'Engine';}""";Kconfig-Root#.Kconfig-Root
+Engine*;Which Engine*?;Enumeration;Electric | Petrol;1:1;"""if (Engine*.Petrol) {Petrol#prompt#Attribute = 'Petrol';}if (Engine*.Electric) {Electric#prompt#Attribute = 'Electric';}""";Engine#.Engine
+Towbar;Towbar?;Boolean;true | false;;"""if (Towbar) {Towbar#prompt#Attribute = 'Towbar';}""";Engine*.Petrol
+Kconfig-Root#factoryId#Attribute;What factoryId?;String;;;;false
+Kconfig-Root#name#Attribute;What name?;String;;;;false
+Kconfig-Root#abstract#Attribute;abstract?;Boolean;true | false;;;false
+Kconfig-Root#sourceFile#Attribute;What sourceFile?;String;;;;false
+Radio#prompt#Attribute;What prompt?;String;;;;false
+USB#default#Attribute;What default?;String;;;;false
+USB#visible#Attribute;What visible?;String;;;;false
+USB#prompt#Attribute;What prompt?;String;;;;false
+Bluetooth#prompt#Attribute;What prompt?;String;;;;false
+Engine#abstract#Attribute;abstract?;Boolean;true | false;;;false
+Engine#prompt#Attribute;What prompt?;String;;;;false
+Petrol#prompt#Attribute;What prompt?;String;;;;false
+Towbar#prompt#Attribute;What prompt?;String;;;;false
+Electric#prompt#Attribute;What prompt?;String;;;;false

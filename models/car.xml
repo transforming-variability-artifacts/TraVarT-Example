@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<struct>
+		<and mandatory="true" name="Car">
+			<alt abstract="true" mandatory="true" name="Engine">
+				<feature name="Petrol"/>
+				<feature name="Electric"/>
+			</alt>
+			<or name="Radio">
+				<description>A radio needs at least one connection.</description>
+				<feature name="Bluetooth"/>
+				<feature name="USB"/>
+			</or>
+			<feature name="Towbar"/>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<var>Towbar</var>
+				<var>Petrol</var>
+			</imp>
+		</rule>
+	</constraints>
+</featureModel>

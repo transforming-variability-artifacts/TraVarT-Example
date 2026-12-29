@@ -1,0 +1,9 @@
+
+Car#;Which Car?;Enumeration;Car;1:1;;true
+Engine#;Which Engine?;Enumeration;Engine;1:1;"""if (true) {Engine#abstract#Attribute = true;}""";Car#.Car
+Engine*;Which Engine*?;Enumeration;Electric | Petrol;1:1;;Engine#.Engine
+Radio;Radio?;Boolean;true | false;;"""if (Radio) {Radio#description#Attribute = 'A radio needs at least one connection.';}""";Car#.Car
+Towbar;Towbar?;Boolean;true | false;;"""if (Towbar) {Engine* = Petrol;}""";Car#.Car
+Radio*;Which Radio*?;Enumeration;Bluetooth | USB;1:2;;Radio
+Engine#abstract#Attribute;abstract?;Boolean;true | false;;;false
+Radio#description#Attribute;What description?;String;;;;false

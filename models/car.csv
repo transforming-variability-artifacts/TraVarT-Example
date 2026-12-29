@@ -1,0 +1,5 @@
+ID;Question;Type;Range;Cardinality;Constraint/Rule;Visible/relevant if
+Engine;Which engine does the car have?;Enumeration;Petrol | Electric;1:1;;true
+Radio;Does the car have a radio?;Boolean;true | false;;;true
+Connection;Which connections does the radio have?;Enumeration;Bluetooth | USB;1:2;;Radio
+Towbar;Does the car have a towbar?;Boolean;true | false;;"if (Towbar) {Engine = Petrol;}";true

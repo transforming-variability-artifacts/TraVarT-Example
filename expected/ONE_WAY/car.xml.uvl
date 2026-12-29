@@ -1,0 +1,16 @@
+features
+        Car
+                mandatory
+                        Engine {abstract true}
+                                alternative
+                                        Petrol
+                                        Electric
+                optional
+                        Radio {description 'A radio needs at least one connection.'}
+                                or
+                                        Bluetooth
+                                        USB
+                        Towbar
+
+constraints
+        Towbar => Petrol

@@ -1,0 +1,16 @@
+features
+    Car
+        mandatory
+            Engine
+                alternative
+                    Petrol
+                    Electric
+        optional
+            Radio
+                or
+                    Bluetooth
+                    USB
+            Towbar
+
+constraints
+    Towbar => Petrol

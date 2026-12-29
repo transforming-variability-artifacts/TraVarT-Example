@@ -1,0 +1,7 @@
+
+Car#;Which Car?;Enumeration;Car;1:1;;true
+Engine#;Which Engine?;Enumeration;Engine;1:1;;Car#.Car
+Engine*;Which Engine*?;Enumeration;Electric | Petrol;1:1;;Engine#.Engine
+Radio;Radio?;Boolean;true | false;;;Car#.Car
+Towbar;Towbar?;Boolean;true | false;;"""if (Towbar) {Engine* = Petrol;}""";Car#.Car
+Radio*;Which Radio*?;Enumeration;Bluetooth | USB;1:2;;Radio

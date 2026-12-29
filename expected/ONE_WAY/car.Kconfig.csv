@@ -1,0 +1,6 @@
+
+Radio;Radio?;Boolean;true | false;;"""if (!(Bluetooth || (Radio && USB))) {USB = false;Radio = false;}""";true
+USB;USB?;Boolean;true | false;;"""if (!(Bluetooth || (Radio && USB))) {USB = false;Radio = false;}""";Radio
+Bluetooth;Bluetooth?;Boolean;true | false;;"""if (!(Bluetooth || (Radio && USB))) {USB = false;Radio = false;}""";Radio
+Engine;Which Engine?;Enumeration;Electric | Petrol;1:1;;true
+Towbar;Towbar?;Boolean;true | false;;;Engine.Petrol
