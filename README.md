@@ -6,17 +6,18 @@ It contains the same car in all four languages, and scripts to transform it.
 ## Getting Started
 You need Git, Maven and JDK 21 or newer. The scripts run on macOS and Linux.
 
-1. Clone the four repositories next to this one:
+1. Clone these repositories into the same folder:
 
    ```
    git clone https://github.com/transforming-variability-artifacts/TraVarT.git
    git clone https://github.com/transforming-variability-artifacts/TraVarT-Kconfig-Language.git
    git clone https://github.com/transforming-variability-artifacts/TraVarT-FeatureIDEPlugin.git
+   git clone https://github.com/transforming-variability-artifacts/TraVarT-DOPLER-Analysis.git
    git clone https://github.com/transforming-variability-artifacts/TraVarT-DOPLERPlugin.git
    git clone https://github.com/transforming-variability-artifacts/TraVarT-Example.git
    ```
 
-   If they are in another folder, write it into the variable `TRAVART_REPOSITORIES`.
+   `TraVarT-DOPLER-Analysis` is the library of the DOPLER plugin. If the repositories are in another folder than this one, write it into the variable `TRAVART_REPOSITORIES`.
 2. Build everything: `./setup.sh`. Run it again after every change in one of the repositories.
 3. Check that it works: `./check.sh`. The last line has to be `24 of 24 transformations give the expected result.`
 
