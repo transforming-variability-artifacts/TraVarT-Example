@@ -1,7 +1,7 @@
 # TraVarT Example
 
-This repository shows how to transform variability models with [TraVarT](https://github.com/transforming-variability-artifacts/TraVarT), on the command line.
-It contains the same car in four languages, scripts to transform it into each other language, and the expected results.
+This repository shows how to transform variability models with [TraVarT](https://github.com/transforming-variability-artifacts/TraVarT), on the command line and in Java.
+It contains the same car in four languages, scripts and Java programs to transform it into each other language, and the expected results.
 
 - [What is TraVarT?](#what-is-travart)
 - [The Repositories](#the-repositories)
@@ -11,6 +11,7 @@ It contains the same car in four languages, scripts to transform it into each ot
 - [The Car](#the-car)
 - [One Way or Round Trip](#one-way-or-round-trip)
 - [What the Scripts Do](#what-the-scripts-do)
+- [Use TraVarT in Java](#use-travart-in-java)
 - [Folders](#folders)
 - [Publications](#publications)
 
@@ -150,6 +151,28 @@ The second result is `results/car.uvl.Kconfig.uvl`. It has the same features and
 
 When a transformation was changed on purpose, `./check.sh --update` stores the new results in `expected`. Look at the differences before you commit them.
 
+## Use TraVarT in Java
+In a Java program, you can also look at the model between two steps, change it, or use TraVarT as a part of your own tool. The folder [java](java) is a small Maven project with three programs:
+
+|Program|What it shows|Result|
+|-------|-------------|------|
+|[TransformFile](java/src/main/java/at/jku/cps/travart/example/TransformFile.java)|The four steps of a transformation: Kconfig to DOPLER|`results/car.Kconfig.csv`|
+|[ChangeModel](java/src/main/java/at/jku/cps/travart/example/ChangeModel.java)|Change a model before it is written in another language: the car gets a sport mode, which needs the petrol engine. UVL to FeatureIDE|`results/sportscar.xml`|
+|[ThereAndBack](java/src/main/java/at/jku/cps/travart/example/ThereAndBack.java)|A round trip: UVL to Kconfig to UVL|`results/car.uvl.Kconfig` and `results/car.uvl.Kconfig.uvl`|
+
+Run `./setup.sh` first, because it installs the core and the plugins in your local Maven repository. Then go to the folder `java` and start a program:
+
+```
+cd java
+mvn -q compile exec:java -Dexec.mainClass=at.jku.cps.travart.example.TransformFile
+```
+
+In an IDE, open the folder `java` as a Maven project, and use this folder as the working directory.
+
+`mvn verify` runs the tests. They run the three programs, and all 24 transformations in Java. The results have to be the same as on the command line.
+
+**For your own project:** copy the folder `java`. Its [pom.xml](java/pom.xml) contains everything that you need: the core, `pf4j`, and one dependency for each plugin. You can leave out the plugins that you do not use. The plugin for FeatureIDE also needs the entry in `repositories`, because its library is not on Maven Central. If the repositories are in another folder, change the property `repositories`.
+
 ## Folders
 
 |Folder|Content|
@@ -157,7 +180,8 @@ When a transformation was changed on purpose, `./check.sh --update` stores the n
 |`models`|The car in all four languages|
 |`expected`|The results of all transformations, one folder for each strategy. `car.csv.xml` was transformed from `car.csv` to FeatureIDE|
 |`my-models`|Your own models|
-|`results`|The results of `transform.sh`|
+|`java`|The Java programs, an own Maven project|
+|`results`|The results of `transform.sh` and of the Java programs|
 |`target/travart`|TraVarT, created by `setup.sh`: core and its libraries in `lib`, the plugins in `plugins`|
 
 ## Publications
