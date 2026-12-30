@@ -9,6 +9,12 @@
 	<packaging>pom</packaging>
 	<name>TraVarT Example</name>
 	<description>Shows how to use TraVarT with the plugins for Kconfig, FeatureIDE and DOPLER</description>
+	<licenses>
+		<license>
+			<name>Mozilla Public License 2.0</name>
+			<url>https://mozilla.org/MPL/2.0/</url>
+		</license>
+	</licenses>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

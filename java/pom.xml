@@ -8,6 +8,12 @@
 	<version>0.1.0-SNAPSHOT</version>
 	<name>TraVarT Example in Java</name>
 	<description>Shows how to use TraVarT and its plugins in a Java program</description>
+	<licenses>
+		<license>
+			<name>Mozilla Public License 2.0</name>
+			<url>https://mozilla.org/MPL/2.0/</url>
+		</license>
+	</licenses>
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
