@@ -30,11 +30,11 @@ flowchart LR
 ```
 
 ## The Repositories
-TraVarT has a core, and a plugin for every language except UVL:
+TraVarT has a core, a command line, and a plugin for every language except UVL:
 
 |Repository|What it does|
 |----------|------------|
-|[TraVarT](https://github.com/transforming-variability-artifacts/TraVarT)|The core: reads and writes UVL, finds the plugins, and contains the command line|
+|[TraVarT](https://github.com/transforming-variability-artifacts/TraVarT)|Two modules: `travart-core` reads and writes UVL and finds the plugins, `travart-cli` is the command line|
 |[TraVarT-Kconfig-Language](https://github.com/transforming-variability-artifacts/TraVarT-Kconfig-Language)|Plugin for [Kconfig](https://docs.kernel.org/kbuild/kconfig-language.html), the language that configures the Linux kernel|
 |[TraVarT-FeatureIDEPlugin](https://github.com/transforming-variability-artifacts/TraVarT-FeatureIDEPlugin)|Plugin for the feature models of [FeatureIDE](https://featureide.github.io/), a tool for product lines in Eclipse|
 |[TraVarT-DOPLERPlugin](https://github.com/transforming-variability-artifacts/TraVarT-DOPLERPlugin)|Plugin for DOPLER decision models. They describe a product line as questions to the user|
@@ -299,7 +299,7 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |`java`|Three Java programs with fixed languages|
 |`java-parameters`|A Java program that gets the languages as parameters|
 |`results`|The results of `transform.sh` and of the Java programs|
-|`target/travart`|TraVarT, created by `setup.sh`: core and its libraries in `lib`, the plugins in `plugins`|
+|`target/travart`|TraVarT, created by `setup.sh`: the command line, the core and their libraries in `lib`, the plugins in `plugins`|
 
 ## Publications
 Start with the first one. If you use TraVarT in your work, please cite it.

@@ -17,16 +17,11 @@
 	</properties>
 
 	<dependencies>
+		<!-- The command line, with the core and the library that loads the plugins -->
 		<dependency>
 			<groupId>at.jku.cps</groupId>
-			<artifactId>travart-core</artifactId>
+			<artifactId>travart-cli</artifactId>
 			<version>0.1.0-SNAPSHOT</version>
-		</dependency>
-		<!-- Loads the plugins. Core expects it from the application. -->
-		<dependency>
-			<groupId>org.pf4j</groupId>
-			<artifactId>pf4j</artifactId>
-			<version>3.16.1</version>
 		</dependency>
 	</dependencies>
 
