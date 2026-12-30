@@ -144,7 +144,7 @@ The second result is `results/car.uvl.Kconfig.uvl`. It has the same features and
 How long does a transformation take, and how much does a model grow?
 
 ```
-./benchmark.sh models UVL Kconfig
+./measure.sh models UVL Kconfig
 ```
 
 This measures the transformation of all UVL models in the folder `models` to Kconfig. Instead of a folder, you can also use one model. The next two arguments are the source and the target language, all others are options of TraVarT, e.g., `--strategy ROUNDTRIP`.
@@ -161,9 +161,9 @@ The script writes one line for each model into `results/times-UVL-Kconfig.csv`. 
 
 An empty cell means that the plugin does not report this value. Only the Kconfig plugin reports `complexity` and `expectedDiff`, for UVL to Kconfig with `ONE_WAY`.
 
-**For real measurements,** use many models in one folder: the first transformations are always slower, because Java has just started. For large models, add `--timeout 60`. The script starts with an empty file every time. If you want to continue a measurement that was stopped, use `./travart.sh benchmark` directly, which skips the models that are already in the file.
+**For real measurements,** use many models in one folder: the first transformations are always slower, because Java has just started. For large models, add `--timeout 60`. The script starts with an empty file every time. If you want to continue a measurement that was stopped, use `./travart.sh measure` directly, which skips the models that are already in the file.
 
-All columns and options are described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Benchmark.md), and also how a plugin supports it.
+All columns and options are described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Measurement.md), and also how a plugin supports it.
 
 ## What the Scripts Do
 
@@ -171,7 +171,7 @@ All columns and options are described [here](https://github.com/transforming-var
 |------|------------|
 |`setup.sh`|Builds TraVarT, the DOPLER library and the plugins with Maven, without their tests. Then it puts everything together in `target/travart`|
 |`transform.sh`|Transforms one model. It finds the source language from the file name and writes the result to `results`|
-|`benchmark.sh`|Measures the transformation of a model or a folder, and writes the results to `results/times-<from>-<to>.csv`|
+|`measure.sh`|Measures the transformation of a model or a folder, and writes the results to `results/times-<from>-<to>.csv`|
 |`check.sh`|Transforms the car from every language to all others with both strategies (24 transformations), and compares the results with `expected`|
 |`travart.sh`|Runs the command line of TraVarT with all plugins|
 
@@ -268,7 +268,7 @@ You can change a model from every language in this way: after the step "To UVL",
 Both directions need `ROUNDTRIP`: the first one writes the additional information, and the second one uses it.
 
 ### Step by Step: Observe a Transformation
-[Observe](java/src/main/java/at/jku/cps/travart/example/Observe.java) shows what the Kconfig plugin does with the car. The command `benchmark` counts in the same way.
+[Observe](java/src/main/java/at/jku/cps/travart/example/Observe.java) shows what the Kconfig plugin does with the car. The command `measure` counts in the same way.
 
 1. **Write an observer.** It has three methods, and you only need the ones that interest you:
 
@@ -290,13 +290,13 @@ Both directions need `ROUNDTRIP`: the first one writes the additional informatio
    ```
 3. **Transform** as usual. The program prints, for example, `Needs more than one element: Engine`, because the group below `Engine` becomes a `choice`.
 
-If you write your own plugin, implement `IObservableTransformer` in its transformer. How this works is described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Benchmark.md#what-a-plugin-has-to-do).
+If you write your own plugin, implement `IObservableTransformer` in its transformer. How this works is described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Measurement.md#what-a-plugin-has-to-do).
 
 ### Step by Step: Measure a Transformation
-[Measure](java/src/main/java/at/jku/cps/travart/example/Measure.java) measures one transformation without the command line. For many models, use `./benchmark.sh` instead, see [Measure a Transformation](#measure-a-transformation).
+[Measure](java/src/main/java/at/jku/cps/travart/example/Measure.java) measures one transformation without the command line. For many models, use `./measure.sh` instead, see [Measure a Transformation](#measure-a-transformation).
 
-1. **Dependency:** the program needs `travart-benchmark`, in addition to `travart-core`.
-2. **Warm up:** transform the car 1,000 times, because the first transformations are slow. Compare the result with the one of `./benchmark.sh`, which measures the first transformation.
+1. **Dependency:** the program needs `travart-measurement`, in addition to `travart-core`.
+2. **Warm up:** transform the car 1,000 times, because the first transformations are slow. Compare the result with the one of `./measure.sh`, which measures the first transformation.
 3. **Measure:** a `Measurement` uses the plugin to transform the model, and stores the results:
 
    ```java
@@ -305,7 +305,7 @@ If you write your own plugin, implement `IObservableTransformer` in its transfor
    measurement.getResults(); // e.g., transformationTime in microseconds
    ```
 
-The values have the same names as the columns above. More about it is described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Benchmark.md#in-a-java-program).
+The values have the same names as the columns above. More about it is described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Measurement.md#in-a-java-program).
 
 ### Choose the Languages with Parameters
 The program [Transform](java-parameters/src/main/java/at/jku/cps/travart/example/Transform.java) in the folder `java-parameters` works with all languages. It has two parameters, the source and the target:
@@ -349,7 +349,7 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |Entry|What it is for|
 |-----|--------------|
 |`travart-core`|The core with UVL|
-|`travart-benchmark`|Measures transformations, only in `java`. Leave it out if you do not measure|
+|`travart-measurement`|Measures transformations, only in `java`. Leave it out if you do not measure|
 |`pf4j`|The plugins implement an interface of this library|
 |`TraVarT-kconfig`, `TraVarT-featureide`, `dopler-decision`|One entry for each plugin. Leave out the ones that you do not use|
 |`repositories`|Only needed for the FeatureIDE plugin, because its library is not on Maven Central|
@@ -365,7 +365,7 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |`my-models`|Your own models|
 |`java`|Five Java programs with fixed languages|
 |`java-parameters`|A Java program that gets the languages as parameters|
-|`results`|The results of `transform.sh`, `benchmark.sh` and the Java programs|
+|`results`|The results of `transform.sh`, `measure.sh` and the Java programs|
 |`target/travart`|TraVarT, created by `setup.sh`: the command line, the core and their libraries in `lib`, the plugins in `plugins`|
 
 ## Publications

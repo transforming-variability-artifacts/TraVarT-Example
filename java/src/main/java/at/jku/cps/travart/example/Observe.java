@@ -13,7 +13,7 @@ import de.vill.model.FeatureModel;
 
 /**
  * Shows what happens during a transformation from UVL to Kconfig. The command
- * <code>benchmark</code> uses the same way to count.
+ * <code>measure</code> uses the same way to count.
  */
 public final class Observe {
 

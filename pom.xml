@@ -17,11 +17,11 @@
 	</properties>
 
 	<dependencies>
-		<!-- The command line with the command "benchmark", the core and the library that loads the plugins.
+		<!-- The command line with the command "measure", the core and the library that loads the plugins.
 			Use travart-cli instead if you do not want to measure -->
 		<dependency>
 			<groupId>at.jku.cps</groupId>
-			<artifactId>travart-benchmark-cli</artifactId>
+			<artifactId>travart-measurement-cli</artifactId>
 			<version>0.1.0-SNAPSHOT</version>
 		</dependency>
 	</dependencies>

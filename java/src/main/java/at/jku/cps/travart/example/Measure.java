@@ -3,14 +3,14 @@ package at.jku.cps.travart.example;
 import java.nio.file.Path;
 
 import at.jku.cps.travart.core.basic.UVL;
-import at.jku.cps.travart.core.benchmarking.Measurement;
+import at.jku.cps.travart.core.measurement.Measurement;
 import at.jku.cps.travart.core.common.IModelTransformer.STRATEGY;
 import de.kit.kastel.travart.kconfig.plugin.KconfigPluginImpl;
 import de.vill.model.FeatureModel;
 
 /**
  * Measures the transformation from UVL to Kconfig in a Java program. For many models,
- * use the command <code>benchmark</code> of the command line.
+ * use the command <code>measure</code> of the command line.
  */
 public final class Measure {
 

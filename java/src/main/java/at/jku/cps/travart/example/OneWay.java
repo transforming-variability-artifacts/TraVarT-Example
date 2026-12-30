@@ -30,7 +30,7 @@ public final class OneWay {
 		// 1. Read the Kconfig file
 		KconfigModel kconfigModel = kconfig.getDeserializer().deserializeFromFile(source);
 
-		// 2. Kconfig to UVL. The last argument is only needed for benchmarks.
+		// 2. Kconfig to UVL. The last argument says whether another transformation follows.
 		FeatureModel uvl = kconfig.getTransformer().transform(kconfigModel, "car", STRATEGY.ONE_WAY, false);
 
 		// 3. UVL to DOPLER
