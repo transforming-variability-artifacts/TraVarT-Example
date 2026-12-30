@@ -36,5 +36,12 @@
 				<include>*-SNAPSHOT-all.jar</include>
 			</includes>
 		</fileSet>
+		<fileSet>
+			<directory>${repositories}/TraVarT-PPR-DSLPlugin/target</directory>
+			<outputDirectory>plugins</outputDirectory>
+			<includes>
+				<include>*-SNAPSHOT-plugin.jar</include>
+			</includes>
+		</fileSet>
 	</fileSets>
 </assembly>

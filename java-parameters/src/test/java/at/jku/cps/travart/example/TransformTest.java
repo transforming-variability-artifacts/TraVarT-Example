@@ -30,7 +30,7 @@ import picocli.CommandLine;
 class TransformTest {
 
 	private static final Map<String, String> EXTENSIONS = Map.of("UVL", "uvl", "Kconfig", "Kconfig", "FeatureIDE", "xml",
-			"DOPLER", "csv");
+			"DOPLER", "csv", "PPR-DSL", "dsl");
 
 	@TempDir
 	private Path folder;
@@ -73,12 +73,14 @@ class TransformTest {
 
 	/** Without the options, the program could not know the languages of these files. */
 	@ParameterizedTest(name = "{0} to {1}")
-	@CsvSource({ "UVL, Kconfig", "Kconfig, FeatureIDE", "FeatureIDE, DOPLER", "DOPLER, UVL" })
+	@CsvSource({ "UVL, Kconfig", "Kconfig, FeatureIDE", "FeatureIDE, DOPLER", "DOPLER, PPR-DSL", "PPR-DSL, UVL" })
 	void languagesAreGivenExplicitly(String source, String target) throws Exception {
 		Path model = Files.copy(Path.of("../models/car." + EXTENSIONS.get(source)), folder.resolve("source.txt"));
 		Path result = folder.resolve("target.txt");
 		assertEquals(0, run(model, result, "--from", source, "--to", target));
-		assertEquals(expected("ONE_WAY", EXTENSIONS.get(source), EXTENSIONS.get(target)), Files.readString(result));
+		assertEquals(expected("ONE_WAY", EXTENSIONS.get(source), EXTENSIONS.get(target)),
+				// The root of a PPR-DSL model has the name of the file
+				Files.readString(result).replace("source_txt", "car_dsl"));
 	}
 
 	@Test

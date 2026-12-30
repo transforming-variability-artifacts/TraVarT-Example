@@ -16,7 +16,7 @@ wrong=0
 
 for strategy in ONE_WAY ROUNDTRIP; do
 	for model in models/car.*; do
-		for target in UVL:uvl Kconfig:Kconfig FeatureIDE:xml DOPLER:csv; do
+		for target in UVL:uvl Kconfig:Kconfig FeatureIDE:xml DOPLER:csv PPR-DSL:dsl; do
 			language="${target%%:*}"
 			extension="${target##*:}"
 			[ "$model" = "models/car.$extension" ] && continue

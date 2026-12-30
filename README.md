@@ -1,7 +1,7 @@
 # TraVarT Example
 
 This repository shows how to transform variability models with [TraVarT](https://github.com/transforming-variability-artifacts/TraVarT), on the command line and in Java.
-It contains the same car in four languages, scripts and Java programs to transform it into each other language, and the expected results.
+It contains the same car in five languages, scripts and Java programs to transform it into each other language, and the expected results.
 
 - [What is TraVarT?](#what-is-travart)
 - [The Repositories](#the-repositories)
@@ -27,6 +27,7 @@ flowchart LR
     K[Kconfig] <--> U((UVL))
     F[FeatureIDE] <--> U
     U <--> D[DOPLER]
+    P[PPR-DSL] <--> U
 ```
 
 ## The Repositories
@@ -39,8 +40,9 @@ TraVarT has a core, a command line, and a plugin for every language except UVL:
 |[TraVarT-FeatureIDEPlugin](https://github.com/transforming-variability-artifacts/TraVarT-FeatureIDEPlugin)|Plugin for the feature models of [FeatureIDE](https://featureide.github.io/), a tool for product lines in Eclipse|
 |[TraVarT-DOPLERPlugin](https://github.com/transforming-variability-artifacts/TraVarT-DOPLERPlugin)|Plugin for DOPLER decision models. They describe a product line as questions to the user|
 |[TraVarT-DOPLER-Analysis](https://github.com/transforming-variability-artifacts/TraVarT-DOPLER-Analysis)|Library that the DOPLER plugin uses to read and write its models. On its own, it analyzes decision models with solvers|
+|[TraVarT-PPR-DSLPlugin](https://github.com/transforming-variability-artifacts/TraVarT-PPR-DSLPlugin)|Plugin for the PPR-DSL. It describes the products of a factory, the processes that build them, and the resources that the processes need|
 
-More models to try: [DOPLER-models](https://github.com/transforming-variability-artifacts/DOPLER-models).
+More models to try: [DOPLER-models](https://github.com/transforming-variability-artifacts/DOPLER-models), and the [case studies](https://github.com/transforming-variability-artifacts/TraVarT-PPR-DSLPlugin/tree/main/src/test/resources/cpps-var-case-studies) of the PPR-DSL plugin.
 
 ## Getting Started
 You need Git, Maven and JDK 21 or newer. The scripts run on macOS and Linux.
@@ -53,12 +55,13 @@ You need Git, Maven and JDK 21 or newer. The scripts run on macOS and Linux.
    git clone https://github.com/transforming-variability-artifacts/TraVarT-FeatureIDEPlugin.git
    git clone https://github.com/transforming-variability-artifacts/TraVarT-DOPLER-Analysis.git
    git clone https://github.com/transforming-variability-artifacts/TraVarT-DOPLERPlugin.git
+   git clone https://github.com/transforming-variability-artifacts/TraVarT-PPR-DSLPlugin.git
    git clone https://github.com/transforming-variability-artifacts/TraVarT-Example.git
    ```
 
    If the repositories are in another folder than this one, write it into the variable `TRAVART_REPOSITORIES`.
 2. Build everything: `./setup.sh`. Run it again after every change in one of the repositories.
-3. Check that it works: `./check.sh`. The last line has to be `24 of 24 transformations give the expected result.`
+3. Check that it works: `./check.sh`. The last line has to be `40 of 40 transformations give the expected result.`
 
 ## Transform a Model
 
@@ -66,7 +69,7 @@ You need Git, Maven and JDK 21 or newer. The scripts run on macOS and Linux.
 ./transform.sh models/car.uvl Kconfig
 ```
 
-The result is `results/car.uvl.Kconfig`. The second argument is the target language: `UVL`, `Kconfig`, `FeatureIDE` or `DOPLER`. The source language follows from the name of the file:
+The result is `results/car.uvl.Kconfig`. The second argument is the target language: `UVL`, `Kconfig`, `FeatureIDE`, `DOPLER` or `PPR-DSL`. The source language follows from the name of the file:
 
 |Language|File|Example|
 |--------|----|-------|
@@ -74,6 +77,7 @@ The result is `results/car.uvl.Kconfig`. The second argument is the target langu
 |Kconfig|`Kconfig` or `.Kconfig`|[car.Kconfig](models/car.Kconfig)|
 |FeatureIDE|`.xml`|[car.xml](models/car.xml)|
 |DOPLER|`.csv`|[car.csv](models/car.csv)|
+|PPR-DSL|`.dsl`|[car.dsl](models/car.dsl)|
 
 All other arguments are options of TraVarT, for example:
 
@@ -104,19 +108,22 @@ The transformations follow fixed rules. They are described with examples in the 
 |Kconfig|[Kconfig to UVL](https://github.com/transforming-variability-artifacts/TraVarT-Kconfig-Language/blob/main/docs/KconfigToUVL.md)|[UVL to Kconfig](https://github.com/transforming-variability-artifacts/TraVarT-Kconfig-Language/blob/main/docs/UVLToKconfig.md)|
 |FeatureIDE|[FeatureIDE to UVL](https://github.com/transforming-variability-artifacts/TraVarT-FeatureIDEPlugin/blob/master/docs/FeatureIDEToUVL.md)|[UVL to FeatureIDE](https://github.com/transforming-variability-artifacts/TraVarT-FeatureIDEPlugin/blob/master/docs/UVLToFeatureIDE.md)|
 |DOPLER|[DOPLER to UVL](https://github.com/transforming-variability-artifacts/TraVarT-DOPLERPlugin#transformation-from-dopler-decision-model-to-uvl-feature-model)|[UVL to DOPLER](https://github.com/transforming-variability-artifacts/TraVarT-DOPLERPlugin#transformation-from-uvl-feature-model-to-dopler-decision-model)|
+|PPR-DSL|[PPR-DSL to UVL](https://github.com/transforming-variability-artifacts/TraVarT-PPR-DSLPlugin/blob/main/docs/PprDslToUVL.md)|[UVL to PPR-DSL](https://github.com/transforming-variability-artifacts/TraVarT-PPR-DSLPlugin/blob/main/docs/UVLToPprDsl.md)|
 
 ## The Car
 The car has a petrol or an electric engine, and optionally a radio with Bluetooth, USB or both. Only a car with a petrol engine can have a towbar.
-These are 12 different cars, in all four models and in all results.
+These are 12 different cars, in all five models and in all results.
 
 Each language describes this in its own way:
 
-|Part of the car|[UVL](models/car.uvl)|[Kconfig](models/car.Kconfig)|[FeatureIDE](models/car.xml)|[DOPLER](models/car.csv)|
-|---|---|---|---|---|
-|Petrol or electric|`alternative` group|`choice`|`<alt>`|`Enumeration` with the cardinality `1:1`|
-|Radio is optional|`optional` group|`bool`|`<feature>` or group without `mandatory="true"`|`Boolean`|
-|Bluetooth, USB or both|`or` group|two `bool`, USB is switched on without Bluetooth|`<or>`|`Enumeration` with the cardinality `1:2`|
-|Towbar only with petrol|`Towbar => Petrol`|`depends on Petrol`|`<imp>` with `Towbar` and `Petrol`|`if (Towbar) {Engine = Petrol;}`|
+|Part of the car|[UVL](models/car.uvl)|[Kconfig](models/car.Kconfig)|[FeatureIDE](models/car.xml)|[DOPLER](models/car.csv)|[PPR-DSL](models/car.dsl)|
+|---|---|---|---|---|---|
+|Petrol or electric|`alternative` group|`choice`|`<alt>`|`Enumeration` with the cardinality `1:1`|both implement the abstract `Engine` and exclude each other|
+|Radio is optional|`optional` group|`bool`|`<feature>` or group without `mandatory="true"`|`Boolean`|the product `Car` does not require it|
+|Bluetooth, USB or both|`or` group|two `bool`, USB is switched on without Bluetooth|`<or>`|`Enumeration` with the cardinality `1:2`|both implement the abstract `Radio`|
+|Towbar only with petrol|`Towbar => Petrol`|`depends on Petrol`|`<imp>` with `Towbar` and `Petrol`|`if (Towbar) {Engine = Petrol;}`|`requires: ["Petrol"]`|
+
+The PPR-DSL can also describe how a car is built. This car has only products, because the other languages have no processes and resources.
 
 The or group shows why the structure can change: Kconfig has no such group. Therefore, the plugin writes two single options and a condition that allows the same cars.
 
@@ -128,7 +135,7 @@ There are two strategies:
 |`ONE_WAY` (default)|Can be used on its own in the target language. It is not intended to be transformed back|switch to another language or tool|
 |`ROUNDTRIP`|Contains additional information, so that it can be transformed back|work on a model in another language for a while, and then return|
 
-The additional information looks different in each language: in Kconfig, there are comments such as `# travart: or Radio`, and in DOPLER, there are additional decisions such as `Car#`. Compare [ONE_WAY/car.uvl.csv](expected/ONE_WAY/car.uvl.csv) and [ROUNDTRIP/car.uvl.csv](expected/ROUNDTRIP/car.uvl.csv).
+The additional information looks different in each language: in Kconfig, there are comments such as `# travart: or Radio`, and in DOPLER, there are additional decisions such as `Car#`, and in the PPR-DSL, there are attributes such as `uvlGroup`. Compare [ONE_WAY/car.uvl.csv](expected/ONE_WAY/car.uvl.csv) and [ROUNDTRIP/car.uvl.csv](expected/ROUNDTRIP/car.uvl.csv).
 With both strategies, the allowed products stay the same.
 
 A roundtrip on the command line:
@@ -172,7 +179,7 @@ All columns and options are described [here](https://github.com/transforming-var
 |`setup.sh`|Builds TraVarT, the DOPLER library and the plugins with Maven, without their tests. Then it puts everything together in `target/travart`|
 |`transform.sh`|Transforms one model. It finds the source language from the file name and writes the result to `results`|
 |`measure.sh`|Measures the transformation of a model or a folder, and writes the results to `results/times-<from>-<to>.csv`|
-|`check.sh`|Transforms the car from every language to all others with both strategies (24 transformations), and compares the results with `expected`|
+|`check.sh`|Transforms the car from every language to all others with both strategies (40 transformations), and compares the results with `expected`|
 |`travart.sh`|Runs the command line of TraVarT with all plugins|
 
 When a transformation was changed on purpose, `./check.sh --update` stores the new results in `expected`. Look at the differences before you commit them.
@@ -193,7 +200,7 @@ In a Java program, you can look at the model between two steps, change it, or us
    cd java
    mvn -q compile exec:java -Dexec.mainClass=at.jku.cps.travart.example.OneWay
    ```
-3. Run the tests with `mvn verify`. They also do all 24 transformations, and the results have to be the same as on the command line.
+3. Run the tests with `mvn verify`. They also do all 40 transformations, and the results have to be the same as on the command line.
 
 In an IDE, open the folder `java` or `java-parameters` as a Maven project, and use it as the working directory.
 
@@ -323,7 +330,7 @@ mvn -q compile exec:java -Dexec.args="../models/car.Kconfig ../results/car.txt -
 
 |Option|Meaning|
 |------|-------|
-|`--from`|Language of the source: `UVL`, `Kconfig`, `FeatureIDE` or `DOPLER`|
+|`--from`|Language of the source: `UVL`, `Kconfig`, `FeatureIDE`, `DOPLER` or `PPR-DSL`|
 |`--to`|Language of the target|
 |`--strategy`|`ONE_WAY` (default) or `ROUNDTRIP`|
 |`--help`|Shows all parameters|
@@ -351,8 +358,8 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |`travart-core`|The core with UVL|
 |`travart-measurement`|Measures transformations, only in `java`. Leave it out if you do not measure|
 |`pf4j`|The plugins implement an interface of this library|
-|`TraVarT-kconfig`, `TraVarT-featureide`, `dopler-decision`|One entry for each plugin. Leave out the ones that you do not use|
-|`repositories`|Only needed for the FeatureIDE plugin, because its library is not on Maven Central|
+|`TraVarT-kconfig`, `TraVarT-featureide`, `dopler-decision`, `ppr-dsl-plugin`|One entry for each plugin. Leave out the ones that you do not use|
+|`repositories`|Only needed for the FeatureIDE plugin and the PPR-DSL plugin, because their libraries are not on Maven Central|
 |Property `repositories`|The folder with the clone of the FeatureIDE plugin. Change it if your project is in another place|
 |`picocli`|Reads the parameters, only in `java-parameters`|
 
@@ -360,7 +367,7 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 
 |Folder|Content|
 |------|-------|
-|`models`|The car in all four languages|
+|`models`|The car in all five languages|
 |`expected`|The results of all transformations, one folder for each strategy. `car.csv.xml` was transformed from `car.csv` to FeatureIDE|
 |`my-models`|Your own models|
 |`java`|Five Java programs with fixed languages|

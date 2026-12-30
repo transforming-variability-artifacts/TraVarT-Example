@@ -1,0 +1,63 @@
+config car_dsl
+	bool
+	default y
+
+config product
+	bool
+	default y
+	depends on car_dsl
+
+
+config Radio
+	bool "Radio"
+	depends on product
+
+
+config Bluetooth
+	bool "Bluetooth"
+	depends on Radio
+
+
+config USB
+	bool "USB" if !Radio || Bluetooth
+	default y
+	depends on Radio
+
+
+config Engine
+	bool
+	default y
+	depends on product
+
+
+choice
+	prompt "ALT_0_Engine"
+	depends on Engine
+
+	config Electric
+		bool "Electric"
+
+	config Petrol
+		bool "Petrol"
+
+endchoice
+
+
+config Towbar
+	bool "Towbar"
+	depends on product
+	depends on Petrol
+
+
+config resource
+	bool
+	default y
+	depends on car_dsl
+
+
+config process
+	bool
+	default y
+	depends on car_dsl
+
+

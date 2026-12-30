@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<struct>
+		<and abstract="true" mandatory="true" name="car_dsl">
+			<and abstract="true" mandatory="true" name="product">
+				<or abstract="true" name="Radio">
+					<feature name="Bluetooth"/>
+					<feature name="USB"/>
+				</or>
+				<feature name="Towbar"/>
+				<alt abstract="true" mandatory="true" name="Engine">
+					<feature name="Electric"/>
+					<feature name="Petrol"/>
+				</alt>
+			</and>
+			<feature abstract="true" mandatory="true" name="resource"/>
+			<feature abstract="true" mandatory="true" name="process"/>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<var>Towbar</var>
+				<var>Petrol</var>
+			</imp>
+		</rule>
+	</constraints>
+</featureModel>

@@ -30,7 +30,8 @@ public final class Transform implements Callable<Integer> {
 	private Path target;
 
 	@Option(names = "--from", paramLabel = "<language>",
-			description = "Language of the source: UVL, Kconfig, FeatureIDE or DOPLER. Without it, the file extension decides")
+			description = "Language of the source: UVL, Kconfig, FeatureIDE, DOPLER or PPR-DSL. "
+					+ "Without it, the file extension decides")
 	private String from;
 
 	@Option(names = "--to", paramLabel = "<language>",

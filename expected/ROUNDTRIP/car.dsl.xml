@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<struct>
+		<and abstract="true" mandatory="true" name="car_dsl">
+			<property data-type="travart" key="feature" value="car_dsl {pprDsl true, pprDsl2 'Product &quot;Car&quot;: { name: &quot;Car&quot;, isAbstract: true, requires: [&quot;Engine&quot;] }', pprDsl1 'Attribute &quot;partialProduct&quot;: { description: &quot;Whether it is a part, and not a complete car&quot;, defaultValue: &quot;false&quot;, type: &quot;String&quot;, entityType: &quot;Product&quot; }', abstract true}"/>
+			<and abstract="true" mandatory="true" name="product">
+				<or abstract="true" name="Radio">
+					<property data-type="travart" key="feature" value="Radio {pprDsl 'Product &quot;Radio&quot;: { name: &quot;Radio&quot;, isAbstract: true, partialProduct: &quot;true&quot; }', abstract true}"/>
+					<feature name="Bluetooth">
+						<property data-type="travart" key="feature" value="Bluetooth {pprDsl 'Product &quot;Bluetooth&quot;: { name: &quot;Radio with Bluetooth&quot;, isAbstract: false, partialProduct: &quot;true&quot;, implements: [&quot;Radio&quot;] }'}"/>
+					</feature>
+					<feature name="USB">
+						<property data-type="travart" key="feature" value="USB {pprDsl 'Product &quot;USB&quot;: { name: &quot;Radio with USB&quot;, isAbstract: false, partialProduct: &quot;true&quot;, implements: [&quot;Radio&quot;] }'}"/>
+					</feature>
+				</or>
+				<feature name="Towbar">
+					<property data-type="travart" key="feature" value="Towbar {pprDsl 'Product &quot;Towbar&quot;: { name: &quot;Towbar&quot;, isAbstract: false, partialProduct: &quot;true&quot;, requires: [&quot;Petrol&quot;] }'}"/>
+				</feature>
+				<or abstract="true" mandatory="true" name="Engine">
+					<property data-type="travart" key="feature" value="Engine {pprDsl 'Product &quot;Engine&quot;: { name: &quot;Engine&quot;, isAbstract: true, partialProduct: &quot;true&quot; }', abstract true}"/>
+					<feature name="Electric">
+						<property data-type="travart" key="feature" value="Electric {pprDsl 'Product &quot;Electric&quot;: { name: &quot;Electric engine&quot;, isAbstract: false, partialProduct: &quot;true&quot;, implements: [&quot;Engine&quot;], excludes: [&quot;Petrol&quot;] }'}"/>
+					</feature>
+					<feature name="Petrol">
+						<property data-type="travart" key="feature" value="Petrol {pprDsl 'Product &quot;Petrol&quot;: { name: &quot;Petrol engine&quot;, isAbstract: false, partialProduct: &quot;true&quot;, implements: [&quot;Engine&quot;], excludes: [&quot;Electric&quot;] }'}"/>
+					</feature>
+				</or>
+			</and>
+			<feature abstract="true" mandatory="true" name="resource"/>
+			<feature abstract="true" mandatory="true" name="process"/>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<var>Electric</var>
+				<not>
+					<var>Petrol</var>
+				</not>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Petrol</var>
+				<not>
+					<var>Electric</var>
+				</not>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Towbar</var>
+				<var>Petrol</var>
+			</imp>
+		</rule>
+	</constraints>
+</featureModel>

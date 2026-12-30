@@ -6,7 +6,7 @@ folder="$(cd "$(dirname "$0")" && pwd)"
 
 if [ $# -lt 3 ]; then
 	echo "Usage:    ./measure.sh <model or folder> <from> <to> [options of TraVarT]" >&2
-	echo "          <from> and <to> are UVL, Kconfig, FeatureIDE or DOPLER" >&2
+	echo "          <from> and <to> are UVL, Kconfig, FeatureIDE, DOPLER or PPR-DSL" >&2
 	echo "Example:  ./measure.sh models UVL Kconfig" >&2
 	exit 1
 fi

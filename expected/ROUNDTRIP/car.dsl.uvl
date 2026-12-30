@@ -1,0 +1,22 @@
+features
+        car_dsl {pprDsl true, pprDsl2 'Product "Car": { name: "Car", isAbstract: true, requires: ["Engine"] }', pprDsl1 'Attribute "partialProduct": { description: "Whether it is a part, and not a complete car", defaultValue: "false", type: "String", entityType: "Product" }', abstract true}
+                mandatory
+                        product {abstract true}
+                                optional
+                                        Radio {pprDsl 'Product "Radio": { name: "Radio", isAbstract: true, partialProduct: "true" }', abstract true}
+                                                or
+                                                        Bluetooth {pprDsl 'Product "Bluetooth": { name: "Radio with Bluetooth", isAbstract: false, partialProduct: "true", implements: ["Radio"] }'}
+                                                        USB {pprDsl 'Product "USB": { name: "Radio with USB", isAbstract: false, partialProduct: "true", implements: ["Radio"] }'}
+                                        Towbar {pprDsl 'Product "Towbar": { name: "Towbar", isAbstract: false, partialProduct: "true", requires: ["Petrol"] }'}
+                                mandatory
+                                        Engine {pprDsl 'Product "Engine": { name: "Engine", isAbstract: true, partialProduct: "true" }', abstract true}
+                                                or
+                                                        Electric {pprDsl 'Product "Electric": { name: "Electric engine", isAbstract: false, partialProduct: "true", implements: ["Engine"], excludes: ["Petrol"] }'}
+                                                        Petrol {pprDsl 'Product "Petrol": { name: "Petrol engine", isAbstract: false, partialProduct: "true", implements: ["Engine"], excludes: ["Electric"] }'}
+                        resource {abstract true}
+                        process {abstract true}
+
+constraints
+        Electric => !(Petrol)
+        Petrol => !(Electric)
+        Towbar => Petrol

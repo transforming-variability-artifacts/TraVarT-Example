@@ -1,0 +1,77 @@
+# travart: root
+# travart: feature car_dsl {pprDsl true, pprDsl2 'Product "Car": { name: "Car", isAbstract: true, requires: ["Engine"] }', pprDsl1 'Attribute "partialProduct": { description: "Whether it is a part, and not a complete car", defaultValue: "false", type: "String", entityType: "Product" }', abstract true}
+config car_dsl
+	bool
+	default y
+
+# travart: feature product {abstract true}
+config product
+	bool
+	default y
+	depends on car_dsl
+
+
+# travart: feature Radio {pprDsl 'Product "Radio": { name: "Radio", isAbstract: true, partialProduct: "true" }', abstract true}
+config Radio
+	bool "Radio"
+	depends on product
+
+
+# travart: or Radio
+# travart: feature Bluetooth {pprDsl 'Product "Bluetooth": { name: "Radio with Bluetooth", isAbstract: false, partialProduct: "true", implements: ["Radio"] }'}
+config Bluetooth
+	bool "Bluetooth"
+	depends on Radio
+
+
+# travart: or Radio
+# travart: feature USB {pprDsl 'Product "USB": { name: "Radio with USB", isAbstract: false, partialProduct: "true", implements: ["Radio"] }'}
+config USB
+	bool "USB" if !Radio || Bluetooth
+	default y
+	depends on Radio
+
+
+# travart: feature Engine {pprDsl 'Product "Engine": { name: "Engine", isAbstract: true, partialProduct: "true" }', abstract true}
+config Engine
+	bool
+	default y
+	depends on product
+
+
+# travart: or Engine
+# travart: feature Petrol {pprDsl 'Product "Petrol": { name: "Petrol engine", isAbstract: false, partialProduct: "true", implements: ["Engine"], excludes: ["Electric"] }'}
+config Petrol
+	bool "Petrol"
+	depends on Engine
+
+
+# travart: feature Towbar {pprDsl 'Product "Towbar": { name: "Towbar", isAbstract: false, partialProduct: "true", requires: ["Petrol"] }'}
+config Towbar
+	bool "Towbar"
+	depends on product
+	depends on Petrol
+
+
+# travart: or Engine
+# travart: feature Electric {pprDsl 'Product "Electric": { name: "Electric engine", isAbstract: false, partialProduct: "true", implements: ["Engine"], excludes: ["Petrol"] }'}
+config Electric
+	bool
+	default y if !Petrol
+	depends on Engine
+
+
+# travart: feature resource {abstract true}
+config resource
+	bool
+	default y
+	depends on car_dsl
+
+
+# travart: feature process {abstract true}
+config process
+	bool
+	default y
+	depends on car_dsl
+
+

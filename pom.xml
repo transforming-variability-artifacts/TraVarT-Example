@@ -8,7 +8,7 @@
 	<version>0.1.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>TraVarT Example</name>
-	<description>Shows how to use TraVarT with the plugins for Kconfig, FeatureIDE and DOPLER</description>
+	<description>Shows how to use TraVarT with the plugins for Kconfig, FeatureIDE, DOPLER and the PPR-DSL</description>
 	<licenses>
 		<license>
 			<name>Mozilla Public License 2.0</name>

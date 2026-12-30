@@ -10,6 +10,7 @@ import at.jku.cps.travart.core.common.IDeserializer;
 import at.jku.cps.travart.core.common.ILanguage;
 import at.jku.cps.travart.core.common.IModelTransformer.STRATEGY;
 import at.jku.cps.travart.core.exception.NotSupportedVariabilityTypeException;
+import at.jku.cps.travart.plugin.ppr.dsl.PPRDSLIPluginImpl;
 import de.kit.kastel.travart.fide.plugin.FeatureIdePluginImpl;
 import de.kit.kastel.travart.kconfig.plugin.KconfigPluginImpl;
 import de.vill.model.FeatureModel;
@@ -23,7 +24,8 @@ public interface Language {
 
 	/** All languages that the program knows. For another plugin, add it here and in the <code>pom.xml</code>. */
 	List<Language> ALL = List.of(new UvlLanguage(), new PluginLanguage<>(new KconfigPluginImpl()),
-			new PluginLanguage<>(new FeatureIdePluginImpl()), new PluginLanguage<>(new DoplerPluginImpl()));
+			new PluginLanguage<>(new FeatureIdePluginImpl()), new PluginLanguage<>(new DoplerPluginImpl()),
+			new PluginLanguage<>(new PPRDSLIPluginImpl()));
 
 	/** Core or a plugin, which knows the name and the file extensions of the language. */
 	ILanguage<?> definition();

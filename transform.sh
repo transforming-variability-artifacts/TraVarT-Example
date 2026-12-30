@@ -5,7 +5,7 @@ set -euo pipefail
 folder="$(cd "$(dirname "$0")" && pwd)"
 
 if [ $# -lt 2 ]; then
-	echo "Usage:    ./transform.sh <model> <UVL|Kconfig|FeatureIDE|DOPLER> [options of TraVarT]" >&2
+	echo "Usage:    ./transform.sh <model> <UVL|Kconfig|FeatureIDE|DOPLER|PPR-DSL> [options of TraVarT]" >&2
 	echo "Example:  ./transform.sh models/car.uvl Kconfig --strategy ROUNDTRIP" >&2
 	exit 1
 fi
@@ -20,7 +20,8 @@ case "$model" in
 	*Kconfig) source="Kconfig" ;;
 	*.xml) source="FeatureIDE" ;;
 	*.csv) source="DOPLER" ;;
-	*) echo "Unknown file type: $model (known: .uvl, Kconfig, .xml, .csv)" >&2; exit 1 ;;
+	*.dsl) source="PPR-DSL" ;;
+	*) echo "Unknown file type: $model (known: .uvl, Kconfig, .xml, .csv, .dsl)" >&2; exit 1 ;;
 esac
 
 results="${TRAVART_RESULTS:-$folder/results}"

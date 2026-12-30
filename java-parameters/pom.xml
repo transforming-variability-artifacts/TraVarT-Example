@@ -18,7 +18,7 @@
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven.compiler.release>21</maven.compiler.release>
-		<!-- The folder with the clone of the FeatureIDE plugin -->
+		<!-- The folder with the clones of the plugins -->
 		<repositories>${project.basedir}/../..</repositories>
 	</properties>
 
@@ -27,6 +27,11 @@
 		<repository>
 			<id>featureide-lib</id>
 			<url>file://${repositories}/TraVarT-FeatureIDEPlugin/lib</url>
+		</repository>
+		<!-- The same for the PPR-DSL library. Only needed for the PPR-DSL plugin. -->
+		<repository>
+			<id>ppr-dsl-lib</id>
+			<url>file://${repositories}/TraVarT-PPR-DSLPlugin/lib</url>
 		</repository>
 	</repositories>
 
@@ -64,6 +69,11 @@
 		<dependency>
 			<groupId>at.jku.cps</groupId>
 			<artifactId>dopler-decision</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>at.jku.cps.travart.plugin</groupId>
+			<artifactId>ppr-dsl-plugin</artifactId>
 			<version>0.1.0-SNAPSHOT</version>
 		</dependency>
 

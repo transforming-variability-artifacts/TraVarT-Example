@@ -1,0 +1,20 @@
+features
+        car_dsl {abstract true}
+                mandatory
+                        product {abstract true}
+                                optional
+                                        Radio {abstract true}
+                                                or
+                                                        Bluetooth
+                                                        USB
+                                        Towbar
+                                mandatory
+                                        Engine {abstract true}
+                                                alternative
+                                                        Electric
+                                                        Petrol
+                        resource {abstract true}
+                        process {abstract true}
+
+constraints
+        Towbar => Petrol

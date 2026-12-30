@@ -15,6 +15,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import at.jku.cps.travart.core.basic.UVL;
 import at.jku.cps.travart.core.common.IModelTransformer.STRATEGY;
 import at.jku.cps.travart.core.common.IPlugin;
+import at.jku.cps.travart.plugin.ppr.dsl.PPRDSLIPluginImpl;
 import de.kit.kastel.travart.fide.plugin.FeatureIdePluginImpl;
 import de.kit.kastel.travart.kconfig.plugin.KconfigPluginImpl;
 import de.vill.model.FeatureModel;
@@ -28,10 +29,10 @@ class TransformationTest {
 
 	private static final String UVL_EXTENSION = "uvl";
 	private static final Map<String, IPlugin<?>> PLUGINS = Map.of("Kconfig", new KconfigPluginImpl(),
-			"xml", new FeatureIdePluginImpl(), "csv", new DoplerPluginImpl());
+			"xml", new FeatureIdePluginImpl(), "csv", new DoplerPluginImpl(), "dsl", new PPRDSLIPluginImpl());
 
 	private static List<Arguments> transformations() {
-		List<String> extensions = List.of(UVL_EXTENSION, "Kconfig", "xml", "csv");
+		List<String> extensions = List.of(UVL_EXTENSION, "Kconfig", "xml", "csv", "dsl");
 		List<Arguments> result = new ArrayList<>();
 		for (STRATEGY strategy : STRATEGY.values()) {
 			for (String source : extensions) {
@@ -61,7 +62,7 @@ class TransformationTest {
 
 	private static <T> FeatureModel toUvl(IPlugin<T> plugin, Path file, STRATEGY strategy) throws Exception {
 		T model = plugin.getDeserializer().deserializeFromFile(file);
-		return plugin.getTransformer().transform(model, "car", strategy, false);
+		return plugin.getTransformer().transform(model, file.getFileName().toString(), strategy, false);
 	}
 
 	private static <T> String fromUvl(IPlugin<T> plugin, FeatureModel uvl, STRATEGY strategy) throws Exception {

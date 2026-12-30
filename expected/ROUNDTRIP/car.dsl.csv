@@ -1,0 +1,26 @@
+ID;Question;Type;Range;Cardinality;Constraint/Rule;Visible/relevant if
+car_dsl#;Which car_dsl?;Enumeration;car_dsl;1:1;"if (true) {car_dsl#pprDsl#Attribute = true;car_dsl#pprDsl2#Attribute = 'Product "Car": { name: "Car", isAbstract: true, requires: ["Engine"] }';car_dsl#pprDsl1#Attribute = 'Attribute "partialProduct": { description: "Whether it is a part, and not a complete car", defaultValue: "false", type: "String", entityType: "Product" }';car_dsl#abstract#Attribute = true;}";true
+product#;Which product?;Enumeration;product;1:1;"if (true) {product#abstract#Attribute = true;}";car_dsl#.car_dsl
+resource#;Which resource?;Enumeration;resource;1:1;"if (true) {resource#abstract#Attribute = true;}";car_dsl#.car_dsl
+process#;Which process?;Enumeration;process;1:1;"if (true) {process#abstract#Attribute = true;}";car_dsl#.car_dsl
+Radio;Radio?;Boolean;false | true;;"if (Radio) {Radio#pprDsl#Attribute = 'Product "Radio": { name: "Radio", isAbstract: true, partialProduct: "true" }';Radio#abstract#Attribute = true;}";product#.product
+Towbar;Towbar?;Boolean;false | true;;"if (Towbar) {Towbar#pprDsl#Attribute = 'Product "Towbar": { name: "Towbar", isAbstract: false, partialProduct: "true", requires: ["Petrol"] }';}if (Towbar) {Engine* = Petrol;}";product#.product
+Radio*;Which Radio*?;Enumeration;Bluetooth | USB;1:2;"if (Radio*.Bluetooth) {Bluetooth#pprDsl#Attribute = 'Product "Bluetooth": { name: "Radio with Bluetooth", isAbstract: false, partialProduct: "true", implements: ["Radio"] }';}if (Radio*.USB) {USB#pprDsl#Attribute = 'Product "USB": { name: "Radio with USB", isAbstract: false, partialProduct: "true", implements: ["Radio"] }';}";Radio
+Engine#;Which Engine?;Enumeration;Engine;1:1;"if (true) {Engine#pprDsl#Attribute = 'Product "Engine": { name: "Engine", isAbstract: true, partialProduct: "true" }';Engine#abstract#Attribute = true;}";product#.product
+Engine*;Which Engine*?;Enumeration;Electric | Petrol;1:2;"if (Engine*.Electric) {Electric#pprDsl#Attribute = 'Product "Electric": { name: "Electric engine", isAbstract: false, partialProduct: "true", implements: ["Engine"], excludes: ["Petrol"] }';}if (Engine*.Petrol) {Petrol#pprDsl#Attribute = 'Product "Petrol": { name: "Petrol engine", isAbstract: false, partialProduct: "true", implements: ["Engine"], excludes: ["Electric"] }';}if (Engine*.Electric) {disAllow(Engine*.Petrol);}if (Engine*.Petrol) {disAllow(Engine*.Electric);}";Engine#.Engine
+car_dsl#pprDsl#Attribute;pprDsl?;Boolean;false | true;;;false
+car_dsl#pprDsl2#Attribute;What pprDsl2?;String;;;;false
+car_dsl#pprDsl1#Attribute;What pprDsl1?;String;;;;false
+car_dsl#abstract#Attribute;abstract?;Boolean;false | true;;;false
+product#abstract#Attribute;abstract?;Boolean;false | true;;;false
+Radio#pprDsl#Attribute;What pprDsl?;String;;;;false
+Radio#abstract#Attribute;abstract?;Boolean;false | true;;;false
+Bluetooth#pprDsl#Attribute;What pprDsl?;String;;;;false
+USB#pprDsl#Attribute;What pprDsl?;String;;;;false
+Towbar#pprDsl#Attribute;What pprDsl?;String;;;;false
+Engine#pprDsl#Attribute;What pprDsl?;String;;;;false
+Engine#abstract#Attribute;abstract?;Boolean;false | true;;;false
+Electric#pprDsl#Attribute;What pprDsl?;String;;;;false
+Petrol#pprDsl#Attribute;What pprDsl?;String;;;;false
+resource#abstract#Attribute;abstract?;Boolean;false | true;;;false
+process#abstract#Attribute;abstract?;Boolean;false | true;;;false

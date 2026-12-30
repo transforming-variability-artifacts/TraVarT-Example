@@ -6,7 +6,7 @@ set -euo pipefail
 folder="$(cd "$(dirname "$0")" && pwd)"
 repositories="$(cd "${TRAVART_REPOSITORIES:-$folder/..}" && pwd)"
 organization="https://github.com/transforming-variability-artifacts"
-projects="TraVarT TraVarT-Kconfig-Language TraVarT-FeatureIDEPlugin TraVarT-DOPLER-Analysis TraVarT-DOPLERPlugin"
+projects="TraVarT TraVarT-Kconfig-Language TraVarT-FeatureIDEPlugin TraVarT-DOPLER-Analysis TraVarT-DOPLERPlugin TraVarT-PPR-DSLPlugin"
 
 command -v mvn > /dev/null || { echo "Please install Maven first." >&2; exit 1; }
 
