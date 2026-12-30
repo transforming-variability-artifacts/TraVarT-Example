@@ -30,8 +30,8 @@ class ProgramTest {
 	}
 
 	@Test
-	void transformFile() throws Exception {
-		TransformFile.main(NO_ARGUMENTS);
+	void oneWay() throws Exception {
+		OneWay.main(NO_ARGUMENTS);
 		assertEquals(Files.readString(Path.of("../expected/ONE_WAY/car.Kconfig.csv")),
 				Files.readString(Path.of("../results/car.Kconfig.csv")));
 	}
@@ -48,8 +48,8 @@ class ProgramTest {
 	}
 
 	@Test
-	void thereAndBack() throws Exception {
-		ThereAndBack.main(NO_ARGUMENTS);
+	void roundtrip() throws Exception {
+		Roundtrip.main(NO_ARGUMENTS);
 		UVL uvl = new UVL();
 		assertEquals(featuresOf(uvl.getDeserializer().deserializeFromFile(Path.of("../models/car.uvl"))),
 				featuresOf(uvl.getDeserializer().deserializeFromFile(Path.of("../results/car.uvl.Kconfig.uvl"))));

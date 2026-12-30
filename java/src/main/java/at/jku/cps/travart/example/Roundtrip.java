@@ -14,32 +14,32 @@ import de.vill.model.FeatureModel;
  * ROUNDTRIP stores additional information in the Kconfig file, so that the way back can
  * restore the model.
  */
-public final class ThereAndBack {
+public final class Roundtrip {
 
-	private ThereAndBack() {
+	private Roundtrip() {
 	}
 
 	public static void main(String[] args) throws Exception {
 		Path source = Path.of("../models/car.uvl");
-		Path there = Path.of("../results/car.uvl.Kconfig");
-		Path back = Path.of("../results/car.uvl.Kconfig.uvl");
-		Files.createDirectories(there.getParent());
+		Path kconfigFile = Path.of("../results/car.uvl.Kconfig");
+		Path result = Path.of("../results/car.uvl.Kconfig.uvl");
+		Files.createDirectories(kconfigFile.getParent());
 
 		UVL uvl = new UVL();
 		KconfigPluginImpl kconfig = new KconfigPluginImpl();
 
-		// There
+		// 1. UVL to Kconfig
 		FeatureModel car = uvl.getDeserializer().deserializeFromFile(source);
 		KconfigModel kconfigModel = kconfig.getTransformer().transform(car, "car", STRATEGY.ROUNDTRIP, false);
-		kconfig.getSerializer().serializeToFile(kconfigModel, there);
-		System.out.println("Written: " + there);
+		kconfig.getSerializer().serializeToFile(kconfigModel, kconfigFile);
+		System.out.println("Written: " + kconfigFile);
 
-		// Here, somebody could work with the Kconfig file
+		// 2. Here, somebody could work with the Kconfig file
 
-		// And back
-		KconfigModel changedModel = kconfig.getDeserializer().deserializeFromFile(there);
+		// 3. Kconfig to UVL
+		KconfigModel changedModel = kconfig.getDeserializer().deserializeFromFile(kconfigFile);
 		FeatureModel carAgain = kconfig.getTransformer().transform(changedModel, "car", STRATEGY.ROUNDTRIP, false);
-		uvl.getSerializer().serializeToFile(carAgain, back);
-		System.out.println("Written: " + back);
+		uvl.getSerializer().serializeToFile(carAgain, result);
+		System.out.println("Written: " + result);
 	}
 }

@@ -74,7 +74,7 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.7.0</version>
 			</plugin>
-			<!-- Runs a program: mvn compile exec:java -Dexec.mainClass=at.jku.cps.travart.example.TransformFile -->
+			<!-- Runs a program: mvn compile exec:java -Dexec.mainClass=at.jku.cps.travart.example.OneWay -->
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>exec-maven-plugin</artifactId>

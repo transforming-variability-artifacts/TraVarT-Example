@@ -11,11 +11,12 @@ import edu.kit.dopler.model.Dopler;
 import edu.kit.travart.dopler.plugin.DoplerPluginImpl;
 
 /**
- * Transforms a file from one language to another: Kconfig to DOPLER.
+ * Transforms a file from one language to another: Kconfig to DOPLER. The result of the
+ * strategy ONE_WAY is used on its own, it is not intended to be transformed back.
  */
-public final class TransformFile {
+public final class OneWay {
 
-	private TransformFile() {
+	private OneWay() {
 	}
 
 	public static void main(String[] args) throws Exception {

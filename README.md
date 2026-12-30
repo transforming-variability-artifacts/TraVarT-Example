@@ -9,7 +9,7 @@ It contains the same car in four languages, scripts and Java programs to transfo
 - [Transform a Model](#transform-a-model)
 - [What Happens in a Transformation](#what-happens-in-a-transformation)
 - [The Car](#the-car)
-- [One Way or Round Trip](#one-way-or-round-trip)
+- [One Way or Roundtrip](#one-way-or-roundtrip)
 - [What the Scripts Do](#what-the-scripts-do)
 - [Use TraVarT in Java](#use-travart-in-java)
 - [Folders](#folders)
@@ -79,7 +79,7 @@ All other arguments are options of TraVarT, for example:
 
 |Option|Meaning|
 |------|-------|
-|`--strategy ROUNDTRIP`|The result can be transformed back, see [One Way or Round Trip](#one-way-or-round-trip)|
+|`--strategy ROUNDTRIP`|The result can be transformed back, see [One Way or Roundtrip](#one-way-or-roundtrip)|
 |`--timeout 60`|Stop after 60 seconds instead of 5, for large models|
 |`-v`|Show what happens|
 
@@ -120,7 +120,7 @@ Each language describes this in its own way:
 
 The or group shows why the structure can change: Kconfig has no such group. Therefore, the plugin writes two single options and a condition that allows the same cars.
 
-## One Way or Round Trip
+## One Way or Roundtrip
 There are two strategies:
 
 |Strategy|Result|Use it to|
@@ -131,7 +131,7 @@ There are two strategies:
 The additional information looks different in each language: in Kconfig, there are comments such as `# travart: or Radio`, and in DOPLER, there are additional decisions such as `Car#`. Compare [ONE_WAY/car.uvl.csv](expected/ONE_WAY/car.uvl.csv) and [ROUNDTRIP/car.uvl.csv](expected/ROUNDTRIP/car.uvl.csv).
 With both strategies, the allowed products stay the same.
 
-There and back:
+A roundtrip on the command line:
 
 ```
 ./transform.sh models/car.uvl Kconfig --strategy ROUNDTRIP
@@ -165,7 +165,7 @@ In a Java program, you can look at the model between two steps, change it, or us
 
    ```
    cd java
-   mvn -q compile exec:java -Dexec.mainClass=at.jku.cps.travart.example.TransformFile
+   mvn -q compile exec:java -Dexec.mainClass=at.jku.cps.travart.example.OneWay
    ```
 3. Run the tests with `mvn verify`. They also do all 24 transformations, and the results have to be the same as on the command line.
 
@@ -173,8 +173,8 @@ In an IDE, open the folder `java` or `java-parameters` as a Maven project, and u
 
 **Warnings:** when something cannot be transformed, TraVarT writes a warning, for example `FeatureIDE cannot store the attributes [cost], they are lost`. A Java program only shows them if it has a configuration for Log4j. In both projects, this is the file [log4j2.xml](java/src/main/resources/log4j2.xml).
 
-### Step by Step: Transform a File
-[TransformFile](java/src/main/java/at/jku/cps/travart/example/TransformFile.java) transforms `models/car.Kconfig` to DOPLER. These are the four steps from [What Happens in a Transformation](#what-happens-in-a-transformation).
+### Step by Step: One Way
+[OneWay](java/src/main/java/at/jku/cps/travart/example/OneWay.java) transforms `models/car.Kconfig` to DOPLER with the strategy `ONE_WAY`. These are the four steps from [What Happens in a Transformation](#what-happens-in-a-transformation).
 
 **Preparation:** create one plugin for each language. A plugin gives you a deserializer (reads files), a transformer (to UVL and back) and a serializer (writes files).
 
@@ -189,7 +189,7 @@ DoplerPluginImpl dopler = new DoplerPluginImpl();
 KconfigModel kconfigModel = kconfig.getDeserializer().deserializeFromFile(source);
 ```
 
-**2. To UVL.** The arguments are the model, a name for it, and the [strategy](#one-way-or-round-trip). The last one is only needed for benchmarks and is always `false` here.
+**2. To UVL.** The arguments are the model, a name for it, and the [strategy](#one-way-or-roundtrip). The last one is only needed for benchmarks and is always `false` here.
 
 ```java
 FeatureModel uvl = kconfig.getTransformer().transform(kconfigModel, "car", STRATEGY.ONE_WAY, false);
@@ -232,12 +232,12 @@ The result is `results/sportscar.xml`. The file `models/car.uvl` does not change
 
 You can change a model from every language in this way: after the step "To UVL", it is always a UVL model.
 
-### Step by Step: There and Back
-[ThereAndBack](java/src/main/java/at/jku/cps/travart/example/ThereAndBack.java) transforms the car from UVL to Kconfig and back.
+### Step by Step: Roundtrip
+[Roundtrip](java/src/main/java/at/jku/cps/travart/example/Roundtrip.java) transforms the car from UVL to Kconfig and back, with the strategy `ROUNDTRIP`.
 
-1. **There:** read `models/car.uvl`, transform it with `STRATEGY.ROUNDTRIP`, and write `results/car.uvl.Kconfig`. The file has comments that start with `# travart:`.
+1. **UVL to Kconfig:** read `models/car.uvl`, transform it with `STRATEGY.ROUNDTRIP`, and write `results/car.uvl.Kconfig`. The file has comments that start with `# travart:`.
 2. **In between,** somebody could work with the Kconfig file.
-3. **Back:** read the Kconfig file, transform it with `STRATEGY.ROUNDTRIP`, and write `results/car.uvl.Kconfig.uvl`.
+3. **Kconfig to UVL:** read the Kconfig file, transform it with `STRATEGY.ROUNDTRIP`, and write `results/car.uvl.Kconfig.uvl`.
 
 Both directions need `ROUNDTRIP`: the first one writes the additional information, and the second one uses it.
 
@@ -305,7 +305,7 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 Start with the first one. If you use TraVarT in your work, please cite it.
 
 1. **The approach:** K. Feichtinger, J. Stöbich, D. Romano, R. Rabiser: [TRAVART: An Approach for Transforming Variability Models](https://doi.org/10.1145/3442391.3442400), VaMoS 2021
-2. **What can get lost in a round trip:** K. Feichtinger, C. Sundermann, T. Thüm, R. Rabiser: [It's Your Loss: Classifying Information Loss During Variability Model Roundtrip Transformations](https://doi.org/10.1145/3546932.3546990), SPLC 2022
+2. **What can get lost in a roundtrip:** K. Feichtinger, C. Sundermann, T. Thüm, R. Rabiser: [It's Your Loss: Classifying Information Loss During Variability Model Roundtrip Transformations](https://doi.org/10.1145/3546932.3546990), SPLC 2022
 3. **The language in the middle:** D. Benavides, C. Sundermann, K. Feichtinger, J. A. Galindo, R. Rabiser, T. Thüm: [UVL: Feature Modelling with the Universal Variability Language](https://doi.org/10.1016/j.jss.2024.112326), Journal of Systems and Software, 2025
 4. **When transformations are useful, and what they need:** K. Feichtinger, R. Rabiser: [Towards Transforming Variability Models: Usage Scenarios, Required Capabilities and Challenges](https://doi.org/10.1145/3382026.3425768), SPLC 2020
 5. **The first idea:** K. Feichtinger, R. Rabiser: [Variability Model Transformations: Towards Unifying Variability Modeling](https://doi.org/10.1109/SEAA51224.2020.00037), SEAA 2020
