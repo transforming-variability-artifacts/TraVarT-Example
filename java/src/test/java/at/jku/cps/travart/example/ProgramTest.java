@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.apache.logging.log4j.LogManager;
 import org.junit.jupiter.api.Test;
 
 import at.jku.cps.travart.core.basic.UVL;
@@ -52,5 +53,11 @@ class ProgramTest {
 		UVL uvl = new UVL();
 		assertEquals(featuresOf(uvl.getDeserializer().deserializeFromFile(Path.of("../models/car.uvl"))),
 				featuresOf(uvl.getDeserializer().deserializeFromFile(Path.of("../results/car.uvl.Kconfig.uvl"))));
+	}
+
+	/** They are the only sign that something was left out. Without the file log4j2.xml, they are hidden. */
+	@Test
+	void warningsAreShown() {
+		assertTrue(LogManager.getLogger("at.jku.cps.travart").isWarnEnabled());
 	}
 }

@@ -171,6 +171,8 @@ In a Java program, you can look at the model between two steps, change it, or us
 
 In an IDE, open the folder `java` or `java-parameters` as a Maven project, and use it as the working directory.
 
+**Warnings:** when something cannot be transformed, TraVarT writes a warning, for example `FeatureIDE cannot store the attributes [cost], they are lost`. A Java program only shows them if it has a configuration for Log4j. In both projects, this is the file [log4j2.xml](java/src/main/resources/log4j2.xml).
+
 ### Step by Step: Transform a File
 [TransformFile](java/src/main/java/at/jku/cps/travart/example/TransformFile.java) transforms `models/car.Kconfig` to DOPLER. These are the four steps from [What Happens in a Transformation](#what-happens-in-a-transformation).
 
@@ -273,10 +275,10 @@ An option is stronger than the name of the file: with `--from UVL`, the file `ca
    targetLanguage.write(uvl, target, strategy);
    ```
 
-**Limit:** a Kconfig file can include other files with `source`. They are only read when the file is called `Kconfig` or ends with `.Kconfig`.
+**Limit:** a Kconfig file can include other files with `source`. They are only read when the file is called `Kconfig` or ends with `.Kconfig`. Otherwise, they are left out with a warning.
 
 ### Your Own Project
-Copy the folder that fits better. Its `pom.xml` contains everything that you need:
+Copy the folder that fits better, with the file `log4j2.xml`, so that you see the warnings. The `pom.xml` contains everything that you need:
 
 |Entry|What it is for|
 |-----|--------------|

@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import org.apache.logging.log4j.LogManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -95,6 +96,12 @@ class TransformTest {
 		Path result = folder.resolve("new/folder/car.csv");
 		assertEquals(0, run(folder.resolve("Kconfig"), result));
 		assertEquals(expected("ONE_WAY", "Kconfig", "csv"), Files.readString(result));
+	}
+
+	/** They are the only sign that something was left out. Without the file log4j2.xml, they are hidden. */
+	@Test
+	void warningsAreShown() {
+		assertTrue(LogManager.getLogger("at.jku.cps.travart").isWarnEnabled());
 	}
 
 	@ParameterizedTest
