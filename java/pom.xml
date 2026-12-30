@@ -30,6 +30,12 @@
 			<artifactId>travart-core</artifactId>
 			<version>0.1.0-SNAPSHOT</version>
 		</dependency>
+		<!-- Only for the program Measure -->
+		<dependency>
+			<groupId>at.jku.cps</groupId>
+			<artifactId>travart-benchmark</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
 		<!-- The plugins implement an interface of this library. Core expects it from the application. -->
 		<dependency>
 			<groupId>org.pf4j</groupId>

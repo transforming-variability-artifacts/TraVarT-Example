@@ -59,19 +59,36 @@ class ProgramTest {
 				featuresOf(uvl.getDeserializer().deserializeFromFile(Path.of("../results/car.uvl.Kconfig.uvl"))));
 	}
 
-	@Test
-	void observe() throws Exception {
+	/** A program of the example. */
+	private interface Program {
+		void main(String[] args) throws Exception;
+	}
+
+	/** Runs a program and returns the lines that it prints. */
+	private static List<String> outputOf(Program program) throws Exception {
 		PrintStream console = System.out;
 		ByteArrayOutputStream output = new ByteArrayOutputStream();
 		System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
 		try {
-			Observe.main(NO_ARGUMENTS);
+			program.main(NO_ARGUMENTS);
 		} finally {
 			System.setOut(console);
 		}
-		List<String> lines = output.toString(StandardCharsets.UTF_8).lines().toList();
+		return output.toString(StandardCharsets.UTF_8).lines().toList();
+	}
+
+	@Test
+	void observe() throws Exception {
+		List<String> lines = outputOf(Observe::main);
 		assertTrue(lines.containsAll(List.of("New symbol or choice: Towbar", "Needs more than one element: Engine",
 				"Needs an additional constraint: Radio")), lines.toString());
+	}
+
+	@Test
+	void measure() throws Exception {
+		List<String> lines = outputOf(Measure::main);
+		assertEquals(List.of("complexity = 3", "initialSize = 8", "expectedDiff = 9", "finalSize = 9"), lines.subList(0, 4));
+		assertTrue(lines.get(4).startsWith("transformationTime = "), lines.toString());
 	}
 
 	/** They are the only sign that something was left out. Without the file log4j2.xml, they are hidden. */

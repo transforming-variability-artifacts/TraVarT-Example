@@ -34,7 +34,7 @@ TraVarT has a core, a command line, and a plugin for every language except UVL:
 
 |Repository|What it does|
 |----------|------------|
-|[TraVarT](https://github.com/transforming-variability-artifacts/TraVarT)|Three modules: `travart-core` reads and writes UVL and finds the plugins, `travart-cli` is the command line, and `travart-benchmark` measures transformations|
+|[TraVarT](https://github.com/transforming-variability-artifacts/TraVarT)|The core, which reads and writes UVL and finds the plugins, the command line, and two modules to measure transformations|
 |[TraVarT-Kconfig-Language](https://github.com/transforming-variability-artifacts/TraVarT-Kconfig-Language)|Plugin for [Kconfig](https://docs.kernel.org/kbuild/kconfig-language.html), the language that configures the Linux kernel|
 |[TraVarT-FeatureIDEPlugin](https://github.com/transforming-variability-artifacts/TraVarT-FeatureIDEPlugin)|Plugin for the feature models of [FeatureIDE](https://featureide.github.io/), a tool for product lines in Eclipse|
 |[TraVarT-DOPLERPlugin](https://github.com/transforming-variability-artifacts/TraVarT-DOPLERPlugin)|Plugin for DOPLER decision models. They describe a product line as questions to the user|
@@ -182,7 +182,7 @@ In a Java program, you can look at the model between two steps, change it, or us
 
 |Folder|What it shows|
 |------|-------------|
-|[java](java)|Four small programs with fixed languages. Start here|
+|[java](java)|Five small programs with fixed languages. Start here|
 |[java-parameters](java-parameters)|One program that gets the files and the languages as parameters|
 
 ### Run the Programs
@@ -292,6 +292,21 @@ Both directions need `ROUNDTRIP`: the first one writes the additional informatio
 
 If you write your own plugin, implement `IObservableTransformer` in its transformer. How this works is described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Benchmark.md#what-a-plugin-has-to-do).
 
+### Step by Step: Measure a Transformation
+[Measure](java/src/main/java/at/jku/cps/travart/example/Measure.java) measures one transformation without the command line. For many models, use `./benchmark.sh` instead, see [Measure a Transformation](#measure-a-transformation).
+
+1. **Dependency:** the program needs `travart-benchmark`, in addition to `travart-core`.
+2. **Warm up:** transform the car 1,000 times, because the first transformations are slow. Compare the result with the one of `./benchmark.sh`, which measures the first transformation.
+3. **Measure:** a `Measurement` uses the plugin to transform the model, and stores the results:
+
+   ```java
+   Measurement measurement = new Measurement();
+   measurement.transform(kconfig, car, "car", STRATEGY.ONE_WAY);
+   measurement.getResults(); // e.g., transformationTime in microseconds
+   ```
+
+The values have the same names as the columns above. More about it is described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Benchmark.md#in-a-java-program).
+
 ### Choose the Languages with Parameters
 The program [Transform](java-parameters/src/main/java/at/jku/cps/travart/example/Transform.java) in the folder `java-parameters` works with all languages. It has two parameters, the source and the target:
 
@@ -334,6 +349,7 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |Entry|What it is for|
 |-----|--------------|
 |`travart-core`|The core with UVL|
+|`travart-benchmark`|Measures transformations, only in `java`. Leave it out if you do not measure|
 |`pf4j`|The plugins implement an interface of this library|
 |`TraVarT-kconfig`, `TraVarT-featureide`, `dopler-decision`|One entry for each plugin. Leave out the ones that you do not use|
 |`repositories`|Only needed for the FeatureIDE plugin, because its library is not on Maven Central|
@@ -347,7 +363,7 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |`models`|The car in all four languages|
 |`expected`|The results of all transformations, one folder for each strategy. `car.csv.xml` was transformed from `car.csv` to FeatureIDE|
 |`my-models`|Your own models|
-|`java`|Four Java programs with fixed languages|
+|`java`|Five Java programs with fixed languages|
 |`java-parameters`|A Java program that gets the languages as parameters|
 |`results`|The results of `transform.sh`, `benchmark.sh` and the Java programs|
 |`target/travart`|TraVarT, created by `setup.sh`: the command line, the core and their libraries in `lib`, the plugins in `plugins`|
