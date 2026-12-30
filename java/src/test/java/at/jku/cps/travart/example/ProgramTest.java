@@ -3,8 +3,12 @@ package at.jku.cps.travart.example;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -19,7 +23,7 @@ import de.vill.model.Feature;
 import de.vill.model.FeatureModel;
 
 /**
- * Runs the three programs and checks the files that they write.
+ * Runs the programs and checks what they write.
  */
 class ProgramTest {
 
@@ -53,6 +57,21 @@ class ProgramTest {
 		UVL uvl = new UVL();
 		assertEquals(featuresOf(uvl.getDeserializer().deserializeFromFile(Path.of("../models/car.uvl"))),
 				featuresOf(uvl.getDeserializer().deserializeFromFile(Path.of("../results/car.uvl.Kconfig.uvl"))));
+	}
+
+	@Test
+	void observe() throws Exception {
+		PrintStream console = System.out;
+		ByteArrayOutputStream output = new ByteArrayOutputStream();
+		System.setOut(new PrintStream(output, true, StandardCharsets.UTF_8));
+		try {
+			Observe.main(NO_ARGUMENTS);
+		} finally {
+			System.setOut(console);
+		}
+		List<String> lines = output.toString(StandardCharsets.UTF_8).lines().toList();
+		assertTrue(lines.containsAll(List.of("New symbol or choice: Towbar", "Needs more than one element: Engine",
+				"Needs an additional constraint: Radio")), lines.toString());
 	}
 
 	/** They are the only sign that something was left out. Without the file log4j2.xml, they are hidden. */

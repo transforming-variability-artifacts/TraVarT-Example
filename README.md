@@ -34,7 +34,7 @@ TraVarT has a core, a command line, and a plugin for every language except UVL:
 
 |Repository|What it does|
 |----------|------------|
-|[TraVarT](https://github.com/transforming-variability-artifacts/TraVarT)|Two modules: `travart-core` reads and writes UVL and finds the plugins, `travart-cli` is the command line|
+|[TraVarT](https://github.com/transforming-variability-artifacts/TraVarT)|Three modules: `travart-core` reads and writes UVL and finds the plugins, `travart-cli` is the command line, and `travart-benchmark` measures transformations|
 |[TraVarT-Kconfig-Language](https://github.com/transforming-variability-artifacts/TraVarT-Kconfig-Language)|Plugin for [Kconfig](https://docs.kernel.org/kbuild/kconfig-language.html), the language that configures the Linux kernel|
 |[TraVarT-FeatureIDEPlugin](https://github.com/transforming-variability-artifacts/TraVarT-FeatureIDEPlugin)|Plugin for the feature models of [FeatureIDE](https://featureide.github.io/), a tool for product lines in Eclipse|
 |[TraVarT-DOPLERPlugin](https://github.com/transforming-variability-artifacts/TraVarT-DOPLERPlugin)|Plugin for DOPLER decision models. They describe a product line as questions to the user|
@@ -85,7 +85,7 @@ All other arguments are options of TraVarT, for example:
 
 **Your own models:** put them into the folder `my-models`. Git ignores its content.
 
-**All commands of TraVarT:** use `./travart.sh`, e.g., `./travart.sh plugin` for the list of plugins or `./travart.sh help transform` for all options.
+**All commands of TraVarT:** use `./travart.sh`, e.g., `./travart.sh plugin` for the list of plugins or `./travart.sh help transform` for all options. They are described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/CommandLine.md).
 
 ## What Happens in a Transformation
 For example, `./transform.sh models/car.Kconfig DOPLER` runs these steps:
@@ -140,12 +140,38 @@ A roundtrip on the command line:
 
 The second result is `results/car.uvl.Kconfig.uvl`. It has the same features and groups as `models/car.uvl`, and one more constraint. This constraint only repeats the or group, so it does not change the allowed cars.
 
+## Measure a Transformation
+How long does a transformation take, and how much does a model grow?
+
+```
+./benchmark.sh models UVL Kconfig
+```
+
+This measures the transformation of all UVL models in the folder `models` to Kconfig. Instead of a folder, you can also use one model. The next two arguments are the source and the target language, all others are options of TraVarT, e.g., `--strategy ROUNDTRIP`.
+
+The script writes one line for each model into `results/times-UVL-Kconfig.csv`. For the car, it looks like this (your times are different):
+
+|fileName|targetType|result|deserializationTime|complexity|initialSize|expectedDiff|finalSize|transformationTime|
+|---|---|---|---|---|---|---|---|---|
+|car.uvl|Kconfig|SUCCESS|81913|3|8|9|9|113319|
+
+- **Time:** reading the model took 82 ms, and the transformation 113 ms. All times are in microseconds.
+- **Size:** the 8 features became 9 elements in Kconfig (`initialSize`, `finalSize`), because the `alternative` group needs a `choice`. The plugin reported 9 new elements (`expectedDiff`).
+- **Complexity:** in 3 places, Kconfig needs more than UVL: the choice, a condition for the or group, and a condition for the mandatory engine.
+
+An empty cell means that the plugin does not report this value. Only the Kconfig plugin reports `complexity` and `expectedDiff`, for UVL to Kconfig with `ONE_WAY`.
+
+**For real measurements,** use many models in one folder: the first transformations are always slower, because Java has just started. For large models, add `--timeout 60`. The script starts with an empty file every time. If you want to continue a measurement that was stopped, use `./travart.sh benchmark` directly, which skips the models that are already in the file.
+
+All columns and options are described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Benchmark.md), and also how a plugin supports it.
+
 ## What the Scripts Do
 
 |Script|What it does|
 |------|------------|
-|`setup.sh`|Builds the core, the DOPLER library and the plugins with Maven, without their tests. Then it puts everything together in `target/travart`|
+|`setup.sh`|Builds TraVarT, the DOPLER library and the plugins with Maven, without their tests. Then it puts everything together in `target/travart`|
 |`transform.sh`|Transforms one model. It finds the source language from the file name and writes the result to `results`|
+|`benchmark.sh`|Measures the transformation of a model or a folder, and writes the results to `results/times-<from>-<to>.csv`|
 |`check.sh`|Transforms the car from every language to all others with both strategies (24 transformations), and compares the results with `expected`|
 |`travart.sh`|Runs the command line of TraVarT with all plugins|
 
@@ -156,7 +182,7 @@ In a Java program, you can look at the model between two steps, change it, or us
 
 |Folder|What it shows|
 |------|-------------|
-|[java](java)|Three small programs with fixed languages. Start here|
+|[java](java)|Four small programs with fixed languages. Start here|
 |[java-parameters](java-parameters)|One program that gets the files and the languages as parameters|
 
 ### Run the Programs
@@ -189,7 +215,7 @@ DoplerPluginImpl dopler = new DoplerPluginImpl();
 KconfigModel kconfigModel = kconfig.getDeserializer().deserializeFromFile(source);
 ```
 
-**2. To UVL.** The arguments are the model, a name for it, and the [strategy](#one-way-or-roundtrip). The last one is only needed for benchmarks and is always `false` here.
+**2. To UVL.** The arguments are the model, a name for it, and the [strategy](#one-way-or-roundtrip). The last one says whether another transformation follows. The plugins do not use it, it is always `false` here.
 
 ```java
 FeatureModel uvl = kconfig.getTransformer().transform(kconfigModel, "car", STRATEGY.ONE_WAY, false);
@@ -240,6 +266,31 @@ You can change a model from every language in this way: after the step "To UVL",
 3. **Kconfig to UVL:** read the Kconfig file, transform it with `STRATEGY.ROUNDTRIP`, and write `results/car.uvl.Kconfig.uvl`.
 
 Both directions need `ROUNDTRIP`: the first one writes the additional information, and the second one uses it.
+
+### Step by Step: Observe a Transformation
+[Observe](java/src/main/java/at/jku/cps/travart/example/Observe.java) shows what the Kconfig plugin does with the car. The command `benchmark` counts in the same way.
+
+1. **Write an observer.** It has three methods, and you only need the ones that interest you:
+
+   ```java
+   class Printer implements ITransformationObserver {
+       @Override
+       public void elementAdded(String name) {
+           System.out.println("New symbol or choice: " + name);
+       }
+       // also: elementSplit(name) and constraintAdded(name)
+   }
+   ```
+2. **Give it to the transformer** before the transformation. Not every transformer supports this:
+
+   ```java
+   if (transformer instanceof IObservableTransformer observable) {
+       observable.setObserver(new Printer());
+   }
+   ```
+3. **Transform** as usual. The program prints, for example, `Needs more than one element: Engine`, because the group below `Engine` becomes a `choice`.
+
+If you write your own plugin, implement `IObservableTransformer` in its transformer. How this works is described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Benchmark.md#what-a-plugin-has-to-do).
 
 ### Choose the Languages with Parameters
 The program [Transform](java-parameters/src/main/java/at/jku/cps/travart/example/Transform.java) in the folder `java-parameters` works with all languages. It has two parameters, the source and the target:
@@ -296,9 +347,9 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |`models`|The car in all four languages|
 |`expected`|The results of all transformations, one folder for each strategy. `car.csv.xml` was transformed from `car.csv` to FeatureIDE|
 |`my-models`|Your own models|
-|`java`|Three Java programs with fixed languages|
+|`java`|Four Java programs with fixed languages|
 |`java-parameters`|A Java program that gets the languages as parameters|
-|`results`|The results of `transform.sh` and of the Java programs|
+|`results`|The results of `transform.sh`, `benchmark.sh` and the Java programs|
 |`target/travart`|TraVarT, created by `setup.sh`: the command line, the core and their libraries in `lib`, the plugins in `plugins`|
 
 ## Publications

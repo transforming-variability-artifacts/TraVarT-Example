@@ -17,10 +17,10 @@
 	</properties>
 
 	<dependencies>
-		<!-- The command line, with the core and the library that loads the plugins -->
+		<!-- The command line with the command "benchmark", the core and the library that loads the plugins -->
 		<dependency>
 			<groupId>at.jku.cps</groupId>
-			<artifactId>travart-cli</artifactId>
+			<artifactId>travart-benchmark</artifactId>
 			<version>0.1.0-SNAPSHOT</version>
 		</dependency>
 	</dependencies>
