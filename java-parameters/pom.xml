@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://maven.apache.org/POM/4.0.0"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>at.jku.cps</groupId>
+	<artifactId>travart-example-java-parameters</artifactId>
+	<version>0.1.0-SNAPSHOT</version>
+	<name>TraVarT Example in Java with Parameters</name>
+	<description>Shows how to choose the languages while a Java program runs</description>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven.compiler.release>21</maven.compiler.release>
+		<!-- The folder with the clone of the FeatureIDE plugin -->
+		<repositories>${project.basedir}/../..</repositories>
+	</properties>
+
+	<repositories>
+		<!-- The FeatureIDE library is not on Maven Central, the plugin contains it. Only needed for the FeatureIDE plugin. -->
+		<repository>
+			<id>featureide-lib</id>
+			<url>file://${repositories}/TraVarT-FeatureIDEPlugin/lib</url>
+		</repository>
+	</repositories>
+
+	<dependencies>
+		<dependency>
+			<groupId>at.jku.cps</groupId>
+			<artifactId>travart-core</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
+		<!-- The plugins implement an interface of this library. Core expects it from the application. -->
+		<dependency>
+			<groupId>org.pf4j</groupId>
+			<artifactId>pf4j</artifactId>
+			<version>3.16.1</version>
+		</dependency>
+
+		<!-- Reads the parameters of the program -->
+		<dependency>
+			<groupId>info.picocli</groupId>
+			<artifactId>picocli</artifactId>
+			<version>4.7.7</version>
+		</dependency>
+
+		<!-- One plugin for each language. UVL is part of core. -->
+		<dependency>
+			<groupId>de.kit.kastel</groupId>
+			<artifactId>TraVarT-kconfig</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>de.kit.kastel</groupId>
+			<artifactId>TraVarT-featureide</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
+		<dependency>
+			<groupId>at.jku.cps</groupId>
+			<artifactId>dopler-decision</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<version>6.1.3</version>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.16.0</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.7.0</version>
+			</plugin>
+			<!-- Runs the program: mvn compile exec:java -Dexec.args="source target" -->
+			<plugin>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>exec-maven-plugin</artifactId>
+				<version>3.8.0</version>
+				<configuration>
+					<mainClass>at.jku.cps.travart.example.Transform</mainClass>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+</project>

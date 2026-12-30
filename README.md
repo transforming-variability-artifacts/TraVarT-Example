@@ -152,26 +152,140 @@ The second result is `results/car.uvl.Kconfig.uvl`. It has the same features and
 When a transformation was changed on purpose, `./check.sh --update` stores the new results in `expected`. Look at the differences before you commit them.
 
 ## Use TraVarT in Java
-In a Java program, you can also look at the model between two steps, change it, or use TraVarT as a part of your own tool. The folder [java](java) is a small Maven project with three programs:
+In a Java program, you can look at the model between two steps, change it, or use TraVarT as a part of your own tool. There are two Maven projects:
 
-|Program|What it shows|Result|
-|-------|-------------|------|
-|[TransformFile](java/src/main/java/at/jku/cps/travart/example/TransformFile.java)|The four steps of a transformation: Kconfig to DOPLER|`results/car.Kconfig.csv`|
-|[ChangeModel](java/src/main/java/at/jku/cps/travart/example/ChangeModel.java)|Change a model before it is written in another language: the car gets a sport mode, which needs the petrol engine. UVL to FeatureIDE|`results/sportscar.xml`|
-|[ThereAndBack](java/src/main/java/at/jku/cps/travart/example/ThereAndBack.java)|A round trip: UVL to Kconfig to UVL|`results/car.uvl.Kconfig` and `results/car.uvl.Kconfig.uvl`|
+|Folder|What it shows|
+|------|-------------|
+|[java](java)|Three small programs with fixed languages. Start here|
+|[java-parameters](java-parameters)|One program that gets the files and the languages as parameters|
 
-Run `./setup.sh` first, because it installs the core and the plugins in your local Maven repository. Then go to the folder `java` and start a program:
+### Run the Programs
+1. Run `./setup.sh`. It installs the core and the plugins in your local Maven repository, where the programs find them.
+2. Go to the folder and start a program. The results are in the folder `results`:
+
+   ```
+   cd java
+   mvn -q compile exec:java -Dexec.mainClass=at.jku.cps.travart.example.TransformFile
+   ```
+3. Run the tests with `mvn verify`. They also do all 24 transformations, and the results have to be the same as on the command line.
+
+In an IDE, open the folder `java` or `java-parameters` as a Maven project, and use it as the working directory.
+
+### Step by Step: Transform a File
+[TransformFile](java/src/main/java/at/jku/cps/travart/example/TransformFile.java) transforms `models/car.Kconfig` to DOPLER. These are the four steps from [What Happens in a Transformation](#what-happens-in-a-transformation).
+
+**Preparation:** create one plugin for each language. A plugin gives you a deserializer (reads files), a transformer (to UVL and back) and a serializer (writes files).
+
+```java
+KconfigPluginImpl kconfig = new KconfigPluginImpl();
+DoplerPluginImpl dopler = new DoplerPluginImpl();
+```
+
+**1. Read** the file. The result is a model with the elements of Kconfig, such as symbols and choices.
+
+```java
+KconfigModel kconfigModel = kconfig.getDeserializer().deserializeFromFile(source);
+```
+
+**2. To UVL.** The arguments are the model, a name for it, and the [strategy](#one-way-or-round-trip). The last one is only needed for benchmarks and is always `false` here.
+
+```java
+FeatureModel uvl = kconfig.getTransformer().transform(kconfigModel, "car", STRATEGY.ONE_WAY, false);
+```
+
+**3. From UVL.** The method has the same name, but now it gets a UVL model and returns a decision model.
+
+```java
+Dopler decisionModel = dopler.getTransformer().transform(uvl, "car", STRATEGY.ONE_WAY, false);
+```
+
+**4. Write** the file.
+
+```java
+dopler.getSerializer().serializeToFile(decisionModel, target);
+```
+
+The result is `results/car.Kconfig.csv`.
+
+### Step by Step: Change a Model
+[ChangeModel](java/src/main/java/at/jku/cps/travart/example/ChangeModel.java) adds a sport mode to the car, which needs the petrol engine. This is not possible on the command line.
+
+1. **Read** `models/car.uvl`. UVL is part of the core, so `new UVL()` is used instead of a plugin, and nothing has to be transformed.
+2. **Create the feature** and add it to the model, as an optional feature below the root:
+
+   ```java
+   Feature sportMode = factory.createFeature("SportMode");
+   TraVarTUtils.addFeature(car, sportMode);
+   TraVarTUtils.addToGroup(car, sportMode, car.getRootFeature(), GroupType.OPTIONAL, 0);
+   ```
+3. **Add the constraint** `SportMode => Petrol`:
+
+   ```java
+   TraVarTUtils.addOwnConstraint(car, factory.createImplicationConstraint(
+           factory.createLiteralConstraint("SportMode"), factory.createLiteralConstraint("Petrol")));
+   ```
+4. **Transform and write** the changed model with the FeatureIDE plugin.
+
+The result is `results/sportscar.xml`. The file `models/car.uvl` does not change.
+
+You can change a model from every language in this way: after the step "To UVL", it is always a UVL model.
+
+### Step by Step: There and Back
+[ThereAndBack](java/src/main/java/at/jku/cps/travart/example/ThereAndBack.java) transforms the car from UVL to Kconfig and back.
+
+1. **There:** read `models/car.uvl`, transform it with `STRATEGY.ROUNDTRIP`, and write `results/car.uvl.Kconfig`. The file has comments that start with `# travart:`.
+2. **In between,** somebody could work with the Kconfig file.
+3. **Back:** read the Kconfig file, transform it with `STRATEGY.ROUNDTRIP`, and write `results/car.uvl.Kconfig.uvl`.
+
+Both directions need `ROUNDTRIP`: the first one writes the additional information, and the second one uses it.
+
+### Choose the Languages with Parameters
+The program [Transform](java-parameters/src/main/java/at/jku/cps/travart/example/Transform.java) in the folder `java-parameters` works with all languages. It has two parameters, the source and the target:
 
 ```
-cd java
-mvn -q compile exec:java -Dexec.mainClass=at.jku.cps.travart.example.TransformFile
+cd java-parameters
+mvn -q compile exec:java -Dexec.args="../models/car.Kconfig ../results/car.csv"
 ```
 
-In an IDE, open the folder `java` as a Maven project, and use this folder as the working directory.
+The languages follow from the names of the files, here Kconfig and DOPLER. You can also **name the languages explicitly**. This is necessary when a file has another extension, here `car.txt`:
 
-`mvn verify` runs the tests. They run the three programs, and all 24 transformations in Java. The results have to be the same as on the command line.
+```
+mvn -q compile exec:java -Dexec.args="../models/car.Kconfig ../results/car.txt --from Kconfig --to DOPLER"
+```
 
-**For your own project:** copy the folder `java`. Its [pom.xml](java/pom.xml) contains everything that you need: the core, `pf4j`, and one dependency for each plugin. You can leave out the plugins that you do not use. The plugin for FeatureIDE also needs the entry in `repositories`, because its library is not on Maven Central. If the repositories are in another folder, change the property `repositories`.
+|Option|Meaning|
+|------|-------|
+|`--from`|Language of the source: `UVL`, `Kconfig`, `FeatureIDE` or `DOPLER`|
+|`--to`|Language of the target|
+|`--strategy`|`ONE_WAY` (default) or `ROUNDTRIP`|
+|`--help`|Shows all parameters|
+
+An option is stronger than the name of the file: with `--from UVL`, the file `car.csv` is read as UVL.
+
+**How it works:** every language has its own class for its models, e.g., `KconfigModel` or `Dopler`. When the languages are chosen while the program runs, the code cannot name these classes. The program solves this in three steps:
+
+1. **One interface for all languages:** [Language](java-parameters/src/main/java/at/jku/cps/travart/example/Language.java) only has the methods `read` (file to UVL model) and `write` (UVL model to file). [PluginLanguage](java-parameters/src/main/java/at/jku/cps/travart/example/PluginLanguage.java) implements it for every plugin, and [UvlLanguage](java-parameters/src/main/java/at/jku/cps/travart/example/UvlLanguage.java) for UVL. The class of the model is only used inside of `PluginLanguage`.
+2. **Find the languages:** `Language.byName("Kconfig")` is used for `--from` and `--to`, and `Language.byFile(file)` for the extension of a file.
+3. **Transform:** then two lines are enough for all combinations of languages:
+
+   ```java
+   FeatureModel uvl = sourceLanguage.read(source, strategy);
+   targetLanguage.write(uvl, target, strategy);
+   ```
+
+**Limit:** a Kconfig file can include other files with `source`. They are only read when the file is called `Kconfig` or ends with `.Kconfig`.
+
+### Your Own Project
+Copy the folder that fits better. Its `pom.xml` contains everything that you need:
+
+|Entry|What it is for|
+|-----|--------------|
+|`travart-core`|The core with UVL|
+|`pf4j`|The plugins implement an interface of this library|
+|`TraVarT-kconfig`, `TraVarT-featureide`, `dopler-decision`|One entry for each plugin. Leave out the ones that you do not use|
+|`repositories`|Only needed for the FeatureIDE plugin, because its library is not on Maven Central|
+|Property `repositories`|The folder with the clone of the FeatureIDE plugin. Change it if your project is in another place|
+|`picocli`|Reads the parameters, only in `java-parameters`|
 
 ## Folders
 
@@ -180,7 +294,8 @@ In an IDE, open the folder `java` as a Maven project, and use this folder as the
 |`models`|The car in all four languages|
 |`expected`|The results of all transformations, one folder for each strategy. `car.csv.xml` was transformed from `car.csv` to FeatureIDE|
 |`my-models`|Your own models|
-|`java`|The Java programs, an own Maven project|
+|`java`|Three Java programs with fixed languages|
+|`java-parameters`|A Java program that gets the languages as parameters|
 |`results`|The results of `transform.sh` and of the Java programs|
 |`target/travart`|TraVarT, created by `setup.sh`: core and its libraries in `lib`, the plugins in `plugins`|
 
