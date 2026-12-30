@@ -375,6 +375,10 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |`results`|The results of `transform.sh`, `measure.sh` and the Java programs|
 |`target/travart`|TraVarT, created by `setup.sh`: the command line, the core and their libraries in `lib`, the plugins in `plugins`|
 
+## Contributors
+
+Information about the contributors can be found [here](CONTRIBUTORS.md).
+
 ## Licence
 
 The example is licensed under the [Mozilla Public License 2.0](LICENSE), like TraVarT.
