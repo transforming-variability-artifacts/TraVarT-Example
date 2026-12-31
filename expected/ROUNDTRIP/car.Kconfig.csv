@@ -4,7 +4,7 @@ Radio;Radio?;Boolean;false | true;;"if (Radio) {Radio#prompt#Attribute = 'Radio'
 USB;USB?;Boolean;false | true;;"if (USB) {USB#default#Attribute = 'y';USB#visible#Attribute = 'Bluetooth';USB#prompt#Attribute = 'USB';}";Radio
 Bluetooth;Bluetooth?;Boolean;false | true;;"if (Bluetooth) {Bluetooth#prompt#Attribute = 'Bluetooth';}";Radio
 Engine#;Which Engine?;Enumeration;Engine;1:1;"if (true) {Engine#abstract#Attribute = true;Engine#prompt#Attribute = 'Engine';}";Kconfig-Root#.Kconfig-Root
-Engine*;Which Engine*?;Enumeration;Electric | Petrol;1:1;"if (Engine*.Petrol) {Petrol#prompt#Attribute = 'Petrol';}if (Engine*.Electric) {Electric#prompt#Attribute = 'Electric';}";Engine#.Engine
+Engine*;Which Engine*?;Enumeration;Petrol | Electric;1:1;"if (Engine*.Petrol) {Petrol#prompt#Attribute = 'Petrol';}if (Engine*.Electric) {Electric#prompt#Attribute = 'Electric';}";Engine#.Engine
 Towbar;Towbar?;Boolean;false | true;;"if (Towbar) {Towbar#prompt#Attribute = 'Towbar';}";Engine*.Petrol
 Kconfig-Root#factoryId#Attribute;What factoryId?;String;;;;false
 Kconfig-Root#name#Attribute;What name?;String;;;;false

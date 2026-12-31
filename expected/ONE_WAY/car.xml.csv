@@ -1,5 +1,5 @@
 ID;Question;Type;Range;Cardinality;Constraint/Rule;Visible/relevant if
-Engine;Which Engine?;Enumeration;Electric | Petrol;1:1;;true
+Engine;Which Engine?;Enumeration;Petrol | Electric;1:1;;true
 Radio;Radio?;Boolean;false | true;;;true
 Towbar;Towbar?;Boolean;false | true;;"if (Towbar) {Engine = Petrol;}";true
 Radio*;Which Radio*?;Enumeration;Bluetooth | USB;1:2;;Radio
