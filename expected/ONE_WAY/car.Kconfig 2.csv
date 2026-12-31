@@ -1,6 +1,0 @@
-ID;Question;Type;Range;Cardinality;Constraint/Rule;Visible/relevant if
-Radio;Radio?;Boolean;false | true;;"if (!(Bluetooth || (Radio && USB))) {USB = false;Radio = false;}";true
-USB;USB?;Boolean;false | true;;"if (!(Bluetooth || (Radio && USB))) {USB = false;Radio = false;}";Radio
-Bluetooth;Bluetooth?;Boolean;false | true;;"if (!(Bluetooth || (Radio && USB))) {USB = false;Radio = false;}";Radio
-Engine;Which Engine?;Enumeration;Electric | Petrol;1:1;;true
-Towbar;Towbar?;Boolean;false | true;;;Engine.Petrol
