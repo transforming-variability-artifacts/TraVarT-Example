@@ -91,6 +91,14 @@ class ProgramTest {
 		assertTrue(lines.get(4).startsWith("transformationTime = "), lines.toString());
 	}
 
+	@Test
+	void optimize() throws Exception {
+		List<String> lines = outputOf(Optimize::main);
+		assertEquals("After:  [Towbar => Petrol]", lines.get(1));
+		assertEquals(Files.readString(Path.of("../expected/optimized/car.dsl.uvl")),
+				Files.readString(Path.of("../results/optimized/car.dsl.uvl")));
+	}
+
 	/** They are the only sign that something was left out. Without the file log4j2.xml, they are hidden. */
 	@Test
 	void warningsAreShown() {

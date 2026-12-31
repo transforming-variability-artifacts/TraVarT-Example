@@ -8,16 +8,32 @@
 					<feature name="USB"/>
 				</or>
 				<feature name="Towbar"/>
-				<alt abstract="true" mandatory="true" name="Engine">
+				<or abstract="true" mandatory="true" name="Engine">
 					<feature name="Electric"/>
 					<feature name="Petrol"/>
-				</alt>
+				</or>
 			</and>
 			<feature abstract="true" mandatory="true" name="resource"/>
 			<feature abstract="true" mandatory="true" name="process"/>
 		</and>
 	</struct>
 	<constraints>
+		<rule>
+			<imp>
+				<var>Electric</var>
+				<not>
+					<var>Petrol</var>
+				</not>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Petrol</var>
+				<not>
+					<var>Electric</var>
+				</not>
+			</imp>
+		</rule>
 		<rule>
 			<imp>
 				<var>Towbar</var>

@@ -1,0 +1,14 @@
+features
+        STANDARD_MODEL_NAME
+                alternative
+                        Electric
+                        Petrol
+                optional
+                        Radio
+                                or
+                                        Bluetooth
+                                        USB
+                        Towbar
+
+constraints
+        Towbar => Petrol

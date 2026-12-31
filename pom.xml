@@ -30,6 +30,12 @@
 			<artifactId>travart-measurement-cli</artifactId>
 			<version>0.1.0-SNAPSHOT</version>
 		</dependency>
+		<!-- The command "optimize". Leave it out if you do not want to optimize -->
+		<dependency>
+			<groupId>at.jku.cps</groupId>
+			<artifactId>travart-optimizer-cli</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
 	</dependencies>
 
 	<build>

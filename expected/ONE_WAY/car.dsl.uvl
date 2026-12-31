@@ -10,11 +10,13 @@ features
                                         Towbar
                                 mandatory
                                         Engine {abstract true}
-                                                alternative
+                                                or
                                                         Electric
                                                         Petrol
                         resource {abstract true}
                         process {abstract true}
 
 constraints
+        Electric => !(Petrol)
+        Petrol => !(Electric)
         Towbar => Petrol

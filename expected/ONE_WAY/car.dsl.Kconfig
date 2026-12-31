@@ -30,23 +30,21 @@ config Engine
 	depends on product
 
 
-choice
-	prompt "ALT_0_Engine"
+config Petrol
+	bool "Petrol"
 	depends on Engine
-
-	config Electric
-		bool "Electric"
-
-	config Petrol
-		bool "Petrol"
-
-endchoice
 
 
 config Towbar
 	bool "Towbar"
 	depends on product
 	depends on Petrol
+
+
+config Electric
+	bool
+	default y if !Petrol
+	depends on Engine
 
 
 config resource

@@ -47,6 +47,12 @@
 			<artifactId>travart-measurement</artifactId>
 			<version>0.1.0-SNAPSHOT</version>
 		</dependency>
+		<!-- Makes UVL models smaller, only for the program Optimize -->
+		<dependency>
+			<groupId>at.jku.cps</groupId>
+			<artifactId>travart-optimizer</artifactId>
+			<version>0.1.0-SNAPSHOT</version>
+		</dependency>
 		<!-- The plugins implement an interface of this library. Core expects it from the application. -->
 		<dependency>
 			<groupId>org.pf4j</groupId>

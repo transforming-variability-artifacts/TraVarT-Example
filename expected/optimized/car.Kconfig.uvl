@@ -1,0 +1,15 @@
+features
+        "Kconfig-Root" {abstract true}
+                optional
+                        Radio {prompt 'Radio'}
+                                or
+                                        USB {prompt 'USB', default 'y', visible 'Bluetooth'}
+                                        Bluetooth {prompt 'Bluetooth'}
+                mandatory
+                        Engine {prompt 'Engine', abstract true}
+                                alternative
+                                        Petrol {prompt 'Petrol'}
+                                                optional
+                                                        Towbar {prompt 'Towbar'}
+                                        Electric {prompt 'Electric'}
+

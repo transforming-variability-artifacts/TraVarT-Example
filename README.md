@@ -10,6 +10,7 @@ It contains the same car in five languages, scripts and Java programs to transfo
 - [What Happens in a Transformation](#what-happens-in-a-transformation)
 - [The Car](#the-car)
 - [One Way or Roundtrip](#one-way-or-roundtrip)
+- [Optimize a Model](#optimize-a-model)
 - [What the Scripts Do](#what-the-scripts-do)
 - [Use TraVarT in Java](#use-travart-in-java)
 - [Folders](#folders)
@@ -35,7 +36,7 @@ TraVarT has a core, a command line, and a plugin for every language except UVL:
 
 |Repository|What it does|
 |----------|------------|
-|[TraVarT](https://github.com/transforming-variability-artifacts/TraVarT)|The core, which reads and writes UVL and finds the plugins, the command line, and two modules to measure transformations|
+|[TraVarT](https://github.com/transforming-variability-artifacts/TraVarT)|The core, which reads and writes UVL and finds the plugins, the command line, and optional modules to measure transformations and to optimize models|
 |[TraVarT-Kconfig-Language](https://github.com/transforming-variability-artifacts/TraVarT-Kconfig-Language)|Plugin for [Kconfig](https://docs.kernel.org/kbuild/kconfig-language.html), the language that configures the Linux kernel|
 |[TraVarT-FeatureIDEPlugin](https://github.com/transforming-variability-artifacts/TraVarT-FeatureIDEPlugin)|Plugin for the feature models of [FeatureIDE](https://featureide.github.io/), a tool for product lines in Eclipse|
 |[TraVarT-DOPLERPlugin](https://github.com/transforming-variability-artifacts/TraVarT-DOPLERPlugin)|Plugin for DOPLER decision models. They describe a product line as questions to the user|
@@ -61,7 +62,7 @@ You need Git, Maven and JDK 21 or newer. The scripts run on macOS and Linux.
 
    If the repositories are in another folder than this one, write it into the variable `TRAVART_REPOSITORIES`.
 2. Build everything: `./setup.sh`. Run it again after every change in one of the repositories.
-3. Check that it works: `./check.sh`. The last line has to be `40 of 40 transformations give the expected result.`
+3. Check that it works: `./check.sh`. The last line has to be `40 of 40 transformations and 4 of 4 optimized models are as expected.`
 
 ## Transform a Model
 
@@ -172,6 +173,34 @@ An empty cell means that the plugin does not report this value. Only the Kconfig
 
 All columns and options are described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Measurement.md), and also how a plugin supports it.
 
+## Optimize a Model
+After a transformation, a UVL model can have constraints that it does not need. The transformations do not remove them, so that they stay fast. The optimizer does this in a separate, optional step:
+
+```
+./transform.sh models/car.dsl UVL
+./optimize.sh results/car.dsl.uvl
+```
+
+The result is `results/optimized/car.dsl.uvl`. The last command also shows what changed: `car.dsl.uvl: features 11 -> 11, constraints 3 -> 1`.
+
+In the PPR-DSL, the engines only say that they exclude each other. The optimizer finds out that they are an `alternative` group, so two constraints are not needed any more:
+
+|Before: [ONE_WAY/car.dsl.uvl](expected/ONE_WAY/car.dsl.uvl)|After: [optimized/car.dsl.uvl](expected/optimized/car.dsl.uvl)|
+|---|---|
+|<pre>Engine {abstract true}<br>    or<br>        Electric<br>        Petrol<br><br>constraints<br>    Electric => !(Petrol)<br>    Petrol => !(Electric)<br>    Towbar => Petrol</pre>|<pre>Engine {abstract true}<br>    alternative<br>        Electric<br>        Petrol<br><br>constraints<br>    Towbar => Petrol</pre>|
+
+The results of the four languages, transformed to UVL with `ONE_WAY`:
+
+|From|Constraints before|After|What changed|
+|----|---|---|---|
+|PPR-DSL|3|1|The engines become an `alternative` group|
+|Kconfig|1|0|Bluetooth and USB become an `or` group. Kconfig has no such group, so it was a constraint|
+|FeatureIDE, DOPLER|1|1|Nothing, the constraint of the towbar is needed|
+
+**The 12 cars stay the same**, because a solver checks every change. For larger models, the difference is larger: the case study [truck](https://github.com/transforming-variability-artifacts/TraVarT-PPR-DSLPlugin/tree/main/src/test/resources/cpps-var-case-studies) has 85 constraints before, and 9 after.
+
+You can also optimize all UVL models in a folder, e.g., `./optimize.sh expected/ONE_WAY`. By default, features that can never be selected are removed too. With `--strategy CONSTRAINT`, all features stay. More about it is described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Optimizer.md).
+
 ## What the Scripts Do
 
 |Script|What it does|
@@ -179,7 +208,8 @@ All columns and options are described [here](https://github.com/transforming-var
 |`setup.sh`|Builds TraVarT, the DOPLER library and the plugins with Maven, without their tests. Then it puts everything together in `target/travart`|
 |`transform.sh`|Transforms one model. It finds the source language from the file name and writes the result to `results`|
 |`measure.sh`|Measures the transformation of a model or a folder, and writes the results to `results/times-<from>-<to>.csv`|
-|`check.sh`|Transforms the car from every language to all others with both strategies (40 transformations), and compares the results with `expected`|
+|`optimize.sh`|Optimizes a UVL model or a folder, and writes the results to `results/optimized`|
+|`check.sh`|Transforms the car from every language to all others with both strategies (40 transformations), optimizes the four UVL results of `ONE_WAY`, and compares everything with `expected`|
 |`travart.sh`|Runs the command line of TraVarT with all plugins|
 
 When a transformation was changed on purpose, `./check.sh --update` stores the new results in `expected`. Look at the differences before you commit them.
@@ -189,7 +219,7 @@ In a Java program, you can look at the model between two steps, change it, or us
 
 |Folder|What it shows|
 |------|-------------|
-|[java](java)|Five small programs with fixed languages. Start here|
+|[java](java)|Six small programs with fixed languages. Start here|
 |[java-parameters](java-parameters)|One program that gets the files and the languages as parameters|
 
 ### Run the Programs
@@ -314,6 +344,26 @@ If you write your own plugin, implement `IObservableTransformer` in its transfor
 
 The values have the same names as the columns above. More about it is described [here](https://github.com/transforming-variability-artifacts/TraVarT/blob/main/docs/Measurement.md#in-a-java-program).
 
+### Step by Step: Optimize a Model
+[Optimize](java/src/main/java/at/jku/cps/travart/example/Optimize.java) does the same as `./optimize.sh` for one model, see [Optimize a Model](#optimize-a-model).
+
+1. **Dependency:** the program needs `travart-optimizer`, in addition to `travart-core`.
+2. **Transform** `models/car.dsl` to UVL, as in the other programs.
+3. **Optimize** the UVL model. This changes the model itself:
+
+   ```java
+   DefaultCoreModelOptimizer.getInstance().optimize(car, IModelOptimizer.STRATEGY.CONSTRAINT);
+   ```
+
+The program prints the constraints before and after:
+
+```
+Before: [Electric => !(Petrol), Petrol => !(Electric), Towbar => Petrol]
+After:  [Towbar => Petrol]
+```
+
+After this step, you can also transform the smaller model to another language.
+
 ### Choose the Languages with Parameters
 The program [Transform](java-parameters/src/main/java/at/jku/cps/travart/example/Transform.java) in the folder `java-parameters` works with all languages. It has two parameters, the source and the target:
 
@@ -357,6 +407,7 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |-----|--------------|
 |`travart-core`|The core with UVL|
 |`travart-measurement`|Measures transformations, only in `java`. Leave it out if you do not measure|
+|`travart-optimizer`|Makes UVL models smaller, only in `java`. Leave it out if you do not optimize|
 |`pf4j`|The plugins implement an interface of this library|
 |`TraVarT-kconfig`, `TraVarT-featureide`, `dopler-decision`, `ppr-dsl-plugin`|One entry for each plugin. Leave out the ones that you do not use|
 |`repositories`|Only needed for the FeatureIDE plugin and the PPR-DSL plugin, because their libraries are not on Maven Central|
@@ -368,11 +419,11 @@ Copy the folder that fits better, with the file `log4j2.xml`, so that you see th
 |Folder|Content|
 |------|-------|
 |`models`|The car in all five languages|
-|`expected`|The results of all transformations, one folder for each strategy. `car.csv.xml` was transformed from `car.csv` to FeatureIDE|
+|`expected`|The results of all transformations, one folder for each strategy, and the optimized UVL models in `optimized`. `car.csv.xml` was transformed from `car.csv` to FeatureIDE|
 |`my-models`|Your own models|
-|`java`|Five Java programs with fixed languages|
+|`java`|Six Java programs with fixed languages|
 |`java-parameters`|A Java program that gets the languages as parameters|
-|`results`|The results of `transform.sh`, `measure.sh` and the Java programs|
+|`results`|The results of `transform.sh`, `measure.sh`, `optimize.sh` and the Java programs|
 |`target/travart`|TraVarT, created by `setup.sh`: the command line, the core and their libraries in `lib`, the plugins in `plugins`|
 
 ## Contributors
