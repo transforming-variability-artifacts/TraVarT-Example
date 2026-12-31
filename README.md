@@ -136,7 +136,7 @@ There are two strategies:
 |`ONE_WAY` (default)|Can be used on its own in the target language. It is not intended to be transformed back|switch to another language or tool|
 |`ROUNDTRIP`|Contains additional information, so that it can be transformed back|work on a model in another language for a while, and then return|
 
-The additional information looks different in each language: in Kconfig, there are comments such as `# travart: or Radio`, and in DOPLER, there are additional decisions such as `Car#`, and in the PPR-DSL, there are attributes such as `uvlGroup`. Compare [ONE_WAY/car.uvl.csv](expected/ONE_WAY/car.uvl.csv) and [ROUNDTRIP/car.uvl.csv](expected/ROUNDTRIP/car.uvl.csv).
+The additional information looks different in each language: in Kconfig, there are comments such as `# travart: or Radio`, in DOPLER, there are additional decisions such as `Car#`, in the PPR-DSL, there are attributes such as `uvlGroup`, and in UVL, there are attributes such as `doplerQuestion`. Compare [ONE_WAY/car.uvl.csv](expected/ONE_WAY/car.uvl.csv) and [ROUNDTRIP/car.uvl.csv](expected/ROUNDTRIP/car.uvl.csv).
 With both strategies, the allowed products stay the same.
 
 A roundtrip on the command line:

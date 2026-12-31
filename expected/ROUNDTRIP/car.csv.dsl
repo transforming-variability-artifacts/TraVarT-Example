@@ -4,6 +4,26 @@ Attribute "partialProduct": {
 	type: "String",
 	entityType: "Product"
 }
+Attribute "doplerVisibility": {
+	type: "String",
+	entityType: "Product"
+}
+Attribute "doplerRange": {
+	type: "String",
+	entityType: "Product"
+}
+Attribute "doplerCardinality": {
+	type: "String",
+	entityType: "Product"
+}
+Attribute "doplerQuestion": {
+	type: "String",
+	entityType: "Product"
+}
+Attribute "doplerRules": {
+	type: "String",
+	entityType: "Product"
+}
 Attribute "uvlConstraints": {
 	description: "The constraints of the UVL model",
 	defaultValue: "",
@@ -34,8 +54,12 @@ Product "Engine": {
 	name: "Engine",
 	isAbstract: false,
 	partialProduct: "true",
+	doplerVisibility: "true",
+	doplerRange: "Petrol | Electric",
+	doplerCardinality: "1:1",
+	doplerQuestion: "Which engine does the car have?",
 	uvlGroup: "1.1 mandatory STANDARD_MODEL_NAME",
-	uvlFeature: "Engine",
+	uvlFeature: "Engine {doplerVisibility 'true', doplerRange 'Petrol | Electric', doplerCardinality '1:1', doplerQuestion 'Which engine does the car have?'}",
 	implements: ["STANDARD_MODEL_NAME"]
 }
 Product "Electric": {
@@ -60,8 +84,10 @@ Product "Radio": {
 	name: "Radio",
 	isAbstract: false,
 	partialProduct: "true",
+	doplerVisibility: "true",
+	doplerQuestion: "Does the car have a radio?",
 	uvlGroup: "2.1 optional STANDARD_MODEL_NAME",
-	uvlFeature: "Radio",
+	uvlFeature: "Radio {doplerVisibility 'true', doplerQuestion 'Does the car have a radio?'}",
 	implements: ["STANDARD_MODEL_NAME"],
 	requires: ["Connection"]
 }
@@ -69,8 +95,12 @@ Product "Connection": {
 	name: "Connection",
 	isAbstract: false,
 	partialProduct: "true",
+	doplerVisibility: "getValue(Radio)",
+	doplerRange: "Bluetooth | USB",
+	doplerCardinality: "1:2",
+	doplerQuestion: "Which connections does the radio have?",
 	uvlGroup: "1.1 mandatory Radio",
-	uvlFeature: "Connection",
+	uvlFeature: "Connection {doplerVisibility 'getValue(Radio)', doplerRange 'Bluetooth | USB', doplerCardinality '1:2', doplerQuestion 'Which connections does the radio have?'}",
 	implements: ["Radio"]
 }
 Product "Bluetooth": {
@@ -93,8 +123,11 @@ Product "Towbar": {
 	name: "Towbar",
 	isAbstract: false,
 	partialProduct: "true",
+	doplerVisibility: "true",
+	doplerRules: "if (getValue(Towbar)) {Engine = Petrol;}",
+	doplerQuestion: "Does the car have a towbar?",
 	uvlGroup: "2.2 optional STANDARD_MODEL_NAME",
-	uvlFeature: "Towbar",
+	uvlFeature: "Towbar {doplerVisibility 'true', doplerRules 'if (getValue(Towbar)) {Engine = Petrol;}', doplerQuestion 'Does the car have a towbar?'}",
 	implements: ["STANDARD_MODEL_NAME"],
 	requires: ["Petrol"]
 }

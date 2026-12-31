@@ -1,18 +1,18 @@
 features
         STANDARD_MODEL_NAME
                 mandatory
-                        Engine
+                        Engine {doplerVisibility 'true', doplerRange 'Petrol | Electric', doplerCardinality '1:1', doplerQuestion 'Which engine does the car have?'}
                                 alternative
                                         Electric
                                         Petrol
                 optional
-                        Radio
+                        Radio {doplerVisibility 'true', doplerQuestion 'Does the car have a radio?'}
                                 mandatory
-                                        Connection
+                                        Connection {doplerVisibility 'getValue(Radio)', doplerRange 'Bluetooth | USB', doplerCardinality '1:2', doplerQuestion 'Which connections does the radio have?'}
                                                 or
                                                         Bluetooth
                                                         USB
-                        Towbar
+                        Towbar {doplerVisibility 'true', doplerRules 'if (getValue(Towbar)) {Engine = Petrol;}', doplerQuestion 'Does the car have a towbar?'}
 
 constraints
         Towbar => Petrol

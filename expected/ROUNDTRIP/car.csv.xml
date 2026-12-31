@@ -3,16 +3,21 @@
 	<struct>
 		<and mandatory="true" name="STANDARD_MODEL_NAME">
 			<alt mandatory="true" name="Engine">
+				<property data-type="travart" key="feature" value="Engine {doplerVisibility 'true', doplerRange 'Petrol | Electric', doplerCardinality '1:1', doplerQuestion 'Which engine does the car have?'}"/>
 				<feature name="Electric"/>
 				<feature name="Petrol"/>
 			</alt>
 			<and name="Radio">
+				<property data-type="travart" key="feature" value="Radio {doplerVisibility 'true', doplerQuestion 'Does the car have a radio?'}"/>
 				<or mandatory="true" name="Connection">
+					<property data-type="travart" key="feature" value="Connection {doplerVisibility 'getValue(Radio)', doplerRange 'Bluetooth | USB', doplerCardinality '1:2', doplerQuestion 'Which connections does the radio have?'}"/>
 					<feature name="Bluetooth"/>
 					<feature name="USB"/>
 				</or>
 			</and>
-			<feature name="Towbar"/>
+			<feature name="Towbar">
+				<property data-type="travart" key="feature" value="Towbar {doplerVisibility 'true', doplerRules 'if (getValue(Towbar)) {Engine = Petrol;}', doplerQuestion 'Does the car have a towbar?'}"/>
+			</feature>
 		</and>
 	</struct>
 	<constraints>

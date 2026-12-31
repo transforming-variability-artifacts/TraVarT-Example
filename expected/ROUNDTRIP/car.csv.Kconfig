@@ -3,11 +3,13 @@ config STANDARD_MODEL_NAME
 	bool
 	default y
 
+# travart: feature Radio {doplerVisibility 'true', doplerQuestion 'Does the car have a radio?'}
 config Radio
 	bool "Radio"
 	depends on STANDARD_MODEL_NAME
 
 
+# travart: feature Connection {doplerVisibility 'getValue(Radio)', doplerRange 'Bluetooth | USB', doplerCardinality '1:2', doplerQuestion 'Which connections does the radio have?'}
 config Connection
 	bool
 	default y
@@ -28,6 +30,7 @@ config USB
 	depends on Connection
 
 
+# travart: feature Engine {doplerVisibility 'true', doplerRange 'Petrol | Electric', doplerCardinality '1:1', doplerQuestion 'Which engine does the car have?'}
 config Engine
 	bool
 	default y
@@ -48,6 +51,7 @@ choice
 endchoice
 
 
+# travart: feature Towbar {doplerVisibility 'true', doplerRules 'if (getValue(Towbar)) {Engine = Petrol;}', doplerQuestion 'Does the car have a towbar?'}
 config Towbar
 	bool "Towbar"
 	depends on STANDARD_MODEL_NAME
