@@ -46,7 +46,7 @@ TraVarT has a core, a command line, and a plugin for every language except UVL:
 More models to try: [DOPLER-models](https://github.com/transforming-variability-artifacts/DOPLER-models), and the [case studies](https://github.com/transforming-variability-artifacts/TraVarT-PPR-DSLPlugin/tree/main/src/test/resources/cpps-var-case-studies) of the PPR-DSL plugin.
 
 ## Getting Started
-You need Git, Maven and JDK 21 or newer. The scripts run on macOS and Linux.
+You need Git, Maven and JDK 25 or newer. The scripts run on macOS and Linux.
 
 1. Clone these repositories into the same folder:
 
