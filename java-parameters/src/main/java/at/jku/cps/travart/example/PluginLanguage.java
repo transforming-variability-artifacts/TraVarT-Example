@@ -1,13 +1,12 @@
 package at.jku.cps.travart.example;
 
-import java.io.IOException;
-import java.nio.file.Path;
-
 import at.jku.cps.travart.core.common.ILanguage;
 import at.jku.cps.travart.core.common.IModelTransformer.STRATEGY;
 import at.jku.cps.travart.core.common.IPlugin;
 import at.jku.cps.travart.core.exception.NotSupportedVariabilityTypeException;
 import de.vill.model.FeatureModel;
+import java.io.IOException;
+import java.nio.file.Path;
 
 /**
  * A language with a plugin.
@@ -17,21 +16,21 @@ import de.vill.model.FeatureModel;
  */
 record PluginLanguage<T>(IPlugin<T> plugin) implements Language {
 
-	@Override
-	public ILanguage<T> definition() {
-		return plugin;
-	}
+    @Override
+    public ILanguage<T> definition() {
+        return plugin;
+    }
 
-	@Override
-	public FeatureModel read(Path file, STRATEGY strategy) throws IOException, NotSupportedVariabilityTypeException {
-		T model = Language.deserialize(plugin, file);
-		return plugin.getTransformer().transform(model, file.getFileName().toString(), strategy, false);
-	}
+    @Override
+    public FeatureModel read(Path file, STRATEGY strategy) throws IOException, NotSupportedVariabilityTypeException {
+        T model = Language.deserialize(plugin, file);
+        return plugin.getTransformer().transform(model, file.getFileName().toString(), strategy, false);
+    }
 
-	@Override
-	public void write(FeatureModel uvl, Path file, STRATEGY strategy)
-			throws IOException, NotSupportedVariabilityTypeException {
-		T model = plugin.getTransformer().transform(uvl, file.getFileName().toString(), strategy, false);
-		plugin.getSerializer().serializeToFile(model, file);
-	}
+    @Override
+    public void write(FeatureModel uvl, Path file, STRATEGY strategy)
+            throws IOException, NotSupportedVariabilityTypeException {
+        T model = plugin.getTransformer().transform(uvl, file.getFileName().toString(), strategy, false);
+        plugin.getSerializer().serializeToFile(model, file);
+    }
 }

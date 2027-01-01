@@ -62,6 +62,73 @@
 					</execution>
 				</executions>
 			</plugin>
+			<!-- Formats the Java programs: mvn spotless:apply -->
+			<plugin>
+				<groupId>com.diffplug.spotless</groupId>
+				<artifactId>spotless-maven-plugin</artifactId>
+				<version>3.12.0</version>
+				<configuration>
+					<java>
+						<includes>
+							<include>java/src/**/*.java</include>
+							<include>java-parameters/src/**/*.java</include>
+						</includes>
+						<palantirJavaFormat/>
+						<removeUnusedImports/>
+						<trimTrailingWhitespace/>
+						<endWithNewline/>
+					</java>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<!-- Checks names, Javadoc and a few code rules: mvn checkstyle:check -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-checkstyle-plugin</artifactId>
+				<version>3.6.0</version>
+				<dependencies>
+					<dependency>
+						<groupId>com.puppycrawl.tools</groupId>
+						<artifactId>checkstyle</artifactId>
+						<version>14.6.0</version>
+					</dependency>
+				</dependencies>
+				<configuration>
+					<configLocation>${project.basedir}/checkstyle.xml</configLocation>
+					<sourceDirectories>
+						<sourceDirectory>java/src/main/java</sourceDirectory>
+						<sourceDirectory>java-parameters/src/main/java</sourceDirectory>
+					</sourceDirectories>
+					<violationSeverity>warning</violationSeverity>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
 		</plugins>
 	</build>
+
+	<profiles>
+		<!-- The formatter cannot run with JDK 27 yet, see https://github.com/palantir/palantir-java-format/issues/1785.
+			Remove this profile when a version with a fix is available. -->
+		<profile>
+			<id>jdk27-skip-spotless</id>
+			<activation>
+				<jdk>[27,)</jdk>
+			</activation>
+			<properties>
+				<spotless.check.skip>true</spotless.check.skip>
+			</properties>
+		</profile>
+	</profiles>
 </project>
